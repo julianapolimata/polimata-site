@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow, noarchive" />
+  <meta name="referrer" content="no-referrer" />
+  <title>Diagnóstico — Área restrita</title>
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Raleway:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../diagnostico.css" />
+</head>
+<body>
+  <header class="topo">
+    <div class="topo-inner">
+      <img src="/polimata-logo-horizontal.png" alt="Polímata" class="logo" />
+      <span class="selo">Diagnóstico · Área restrita <button class="btn btn-secundario btn-pequeno oculto" id="btn-sair" type="button">Sair</button></span>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- 1. Login -->
+    <section class="tela oculto" id="tela-login">
+      <h1>Entrar</h1>
+      <form id="form-login" class="caixa" novalidate>
+        <label>E-mail<input name="email" type="email" autocomplete="username" required /></label><br />
+        <label>Senha<input name="senha" type="password" autocomplete="current-password" required /></label>
+        <p class="erro oculto" id="erro-login" role="alert"></p>
+        <div class="acoes"><button class="btn btn-primario" type="submit">Entrar</button></div>
+      </form>
+      <p class="discreto">Mesmo login do sistema de gestão da Polímata. O acesso exige verificação em duas etapas.</p>
+    </section>
+
+    <!-- 2. Cadastro do 2º fator (primeira vez) -->
+    <section class="tela oculto" id="tela-mfa-cadastro">
+      <h1>Ativar verificação em duas etapas</h1>
+      <div class="caixa">
+        <p>1. Abra um aplicativo autenticador (Google Authenticator, Microsoft Authenticator ou similar) e leia o código abaixo.</p>
+        <img id="mfa-qr" class="qr" alt="Código QR para o aplicativo autenticador" />
+        <p class="discreto">Sem câmera? Digite esta chave no aplicativo: <code id="mfa-segredo"></code></p>
+        <p>2. Digite o código de 6 dígitos que o aplicativo mostrar:</p>
+        <form id="form-mfa-cadastro" novalidate>
+          <input name="codigo" inputmode="numeric" maxlength="6" autocomplete="one-time-code" required />
+          <p class="erro oculto" id="erro-mfa-cadastro" role="alert"></p>
+          <div class="acoes"><button class="btn btn-primario" type="submit">Ativar</button></div>
+        </form>
+      </div>
+    </section>
+
+    <!-- 3. Verificação do 2º fator -->
+    <section class="tela oculto" id="tela-mfa">
+      <h1>Verificação em duas etapas</h1>
+      <form id="form-mfa" class="caixa" novalidate>
+        <label>Código de 6 dígitos do aplicativo autenticador<input name="codigo" inputmode="numeric" maxlength="6" autocomplete="one-time-code" required /></label>
+        <p class="erro oculto" id="erro-mfa" role="alert"></p>
+        <div class="acoes"><button class="btn btn-primario" type="submit">Confirmar</button></div>
+      </form>
+    </section>
+
+    <!-- 4. Painel -->
+    <section class="tela oculto" id="tela-painel">
+      <div class="abas">
+        <button class="btn aba ativa" data-aba="respostas" type="button">Respostas</button>
+        <button class="btn aba" data-aba="convites" type="button">Convites</button>
+        <button class="btn aba" data-aba="novo" type="button">Novo convite</button>
+      </div>
+
+      <div id="aba-respostas">
+        <h2>Diagnósticos recebidos</h2>
+        <div class="rolagem">
+          <table class="tabela">
+            <thead><tr><th>Data</th><th>Empresa</th><th>Contato</th><th>Nível</th><th>Alertas</th><th>Status</th></tr></thead>
+            <tbody id="tb-respostas"></tbody>
+          </table>
+        </div>
+        <p class="discreto" id="vazio-respostas"></p>
+      </div>
+
+      <div id="aba-convites" class="oculto">
+        <h2>Convites enviados</h2>
+        <div class="rolagem">
+          <table class="tabela">
+            <thead><tr><th>Criado</th><th>Empresa</th><th>Contato</th><th>Situação</th><th></th></tr></thead>
+            <tbody id="tb-convites"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div id="aba-novo" class="oculto">
+        <h2>Novo convite</h2>
+        <form id="form-convite" class="caixa" novalidate>
+          <div class="grade">
+            <label>Nome do contato<input name="contato_nome" maxlength="120" /></label>
+            <label>E-mail do contato<input name="contato_email" type="email" maxlength="200" /></label>
+            <label>Empresa<input name="empresa" maxlength="160" /></label>
+            <label>Validade
+              <select name="validade_dias">
+                <option value="7">7 dias</option>
+                <option value="15">15 dias</option>
+                <option value="30" selected>30 dias</option>
+                <option value="60">60 dias</option>
+              </select>
+            </label>
+            <label class="largo">Observação interna<input name="observacao" maxlength="500" placeholder="Ex.: indicação do Fulano, conheci no evento X" /></label>
+          </div>
+          <p class="discreto">Nome, e-mail e empresa aparecem já preenchidos para o contato.</p>
+          <div class="acoes"><button class="btn btn-primario" type="submit">Gerar link</button></div>
+        </form>
+        <div id="convite-gerado" class="caixa oculto">
+          <h3>Link do convite</h3>
+          <p>Copie e envie ao contato. <strong>Este link só é mostrado agora</strong>: por segurança, o sistema guarda apenas uma assinatura dele. Se perder, gere outro.</p>
+          <div class="link-gerado" id="link-gerado"></div>
+          <button class="btn btn-primario" id="btn-copiar" type="button">Copiar link</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Detalhe -->
+    <section class="tela oculto" id="tela-detalhe">
+      <button class="btn btn-secundario btn-pequeno" id="btn-voltar-lista" type="button">← Voltar</button>
+      <h1 id="det-empresa"></h1>
+      <div id="det-conteudo"></div>
+    </section>
+
+    <p class="erro oculto" id="erro-geral" role="alert"></p>
+  </main>
+
+  <script src="../vendor/supabase.js"></script>
+  <script src="../perguntas.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow, noarchive" />
+  <meta name="referrer" content="no-referrer" />
+  <meta name="theme-color" content="#0A2540" />
+  <title>Diagnóstico de Governança — Polímata</title>
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Raleway:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="diagnostico.css" />
+</head>
+<body>
+  <header class="topo">
+    <div class="topo-inner">
+      <img src="/polimata-logo-horizontal.png" alt="Polímata Consultoria em GRC" class="logo" />
+      <span class="selo">Diagnóstico de Governança</span>
+    </div>
+  </header>
+
+  <main id="app" class="container" aria-live="polite">
+    <section class="tela" id="tela-carregando">
+      <p class="discreto">Carregando…</p>
+    </section>
+
+    <section class="tela oculto" id="tela-convite">
+      <h1>Acesso por convite</h1>
+      <p>Este diagnóstico é enviado pela Polímata a empresas convidadas. O link pode ter expirado ou já ter sido utilizado.</p>
+      <p>Se quiser fazer o diagnóstico, fale com a gente:</p>
+      <p><a class="btn btn-primario" href="https://wa.me/5519997793378" rel="noopener noreferrer" target="_blank">Falar com a Polímata</a></p>
+    </section>
+
+    <section class="tela oculto" id="tela-intro">
+      <p class="sobretitulo">Polímata Consultoria em GRC</p>
+      <h1>Diagnóstico de Governança</h1>
+      <p class="lead">Em cerca de 15 minutos, você terá um retrato de como a sua empresa está em 9 dimensões da governança: da estratégia ao caixa, dos sócios à tecnologia.</p>
+      <ul class="lista-check">
+        <li>35 perguntas de múltipla escolha, sobre o que existe <strong>hoje</strong> na empresa.</li>
+        <li>Não existe resposta certa: responder com sinceridade é o que torna o resultado útil.</li>
+        <li>Ao final, você vê o nível de maturidade da empresa e os pontos de atenção prioritários.</li>
+      </ul>
+      <p class="discreto">As perguntas se baseiam em referências reconhecidas: Código das Melhores Práticas do IBGC, COSO, ISO 31000 e legislação brasileira. Trata-se de uma autoavaliação, não de uma auditoria.</p>
+      <button class="btn btn-primario" id="btn-comecar" type="button">Começar</button>
+    </section>
+
+    <section class="tela oculto" id="tela-perfil">
+      <div class="progresso"><div class="progresso-barra" id="barra-perfil"></div></div>
+      <p class="sobretitulo">Etapa 1 de 11</p>
+      <h2>Sobre você e a empresa</h2>
+      <form id="form-perfil" novalidate>
+        <div class="grade">
+          <label>Seu nome *<input name="nome" required maxlength="120" autocomplete="name" /></label>
+          <label>Seu cargo *
+            <select name="cargo" required>
+              <option value="">Selecione</option>
+              <option value="socio">Sócio(a) ou proprietário(a)</option>
+              <option value="diretor">Diretor(a)</option>
+              <option value="gestor">Gestor(a)</option>
+              <option value="outro">Outro</option>
+            </select>
+          </label>
+          <label>E-mail *<input name="email" type="email" required maxlength="200" autocomplete="email" /></label>
+          <label>WhatsApp <span class="opcional">(opcional)</span><input name="whatsapp" inputmode="tel" maxlength="20" autocomplete="tel" /></label>
+          <label>Empresa *<input name="empresa" required maxlength="160" autocomplete="organization" /></label>
+          <label>Cidade / UF *<input name="cidade_uf" required maxlength="100" placeholder="Ex.: Campinas/SP" /></label>
+          <label>Segmento *
+            <select name="segmento" required>
+              <option value="">Selecione</option>
+              <option value="industria">Indústria</option>
+              <option value="comercio">Comércio</option>
+              <option value="servicos">Serviços</option>
+              <option value="construcao">Construção</option>
+              <option value="agro">Agronegócio</option>
+              <option value="saude">Saúde</option>
+              <option value="tecnologia">Tecnologia</option>
+              <option value="outro">Outro</option>
+            </select>
+          </label>
+          <label>Número de colaboradores *
+            <select name="funcionarios" required>
+              <option value="">Selecione</option>
+              <option value="ate9">Até 9</option>
+              <option value="10a49">10 a 49</option>
+              <option value="50a99">50 a 99</option>
+              <option value="100a249">100 a 249</option>
+              <option value="250a499">250 a 499</option>
+              <option value="500mais">500 ou mais</option>
+            </select>
+          </label>
+          <label>Quantas empresas (CNPJs) fazem parte do grupo? *
+            <select name="cnpjs" required>
+              <option value="">Selecione</option>
+              <option value="1">Apenas 1</option>
+              <option value="2a3">2 a 3</option>
+              <option value="4mais">4 ou mais</option>
+            </select>
+          </label>
+          <label>É uma empresa familiar? *
+            <select name="familiar" required>
+              <option value="">Selecione</option>
+              <option value="sim">Sim</option>
+              <option value="nao">Não</option>
+            </select>
+          </label>
+          <label>Número de sócios <span class="opcional">(opcional)</span>
+            <select name="socios">
+              <option value="">Prefiro não informar</option>
+              <option value="1">1</option>
+              <option value="2">2</option>
+              <option value="3a5">3 a 5</option>
+              <option value="6mais">6 ou mais</option>
+            </select>
+          </label>
+          <label>Faturamento anual <span class="opcional">(opcional)</span>
+            <select name="faturamento">
+              <option value="">Prefiro não informar</option>
+              <option value="ate4_8">Até R$ 4,8 milhões</option>
+              <option value="4_8a30">De R$ 4,8 a 30 milhões</option>
+              <option value="30a100">De R$ 30 a 100 milhões</option>
+              <option value="100a300">De R$ 100 a 300 milhões</option>
+              <option value="300mais">Acima de R$ 300 milhões</option>
+            </select>
+          </label>
+          <label class="largo">Sistema de gestão (ERP) utilizado <span class="opcional">(opcional)</span><input name="erp" maxlength="80" placeholder="Ex.: TOTVS, SAP, Omie, planilhas…" /></label>
+        </div>
+        <fieldset class="motivos">
+          <legend>O que motivou você a fazer este diagnóstico? * <span class="opcional">(marque quantas quiser)</span></legend>
+          <label class="check"><input type="checkbox" name="motivacao" value="crescimento" /> A empresa está crescendo</label>
+          <label class="check"><input type="checkbox" name="motivacao" value="organizacao" /> Quero organizar a gestão</label>
+          <label class="check"><input type="checkbox" name="motivacao" value="financeiro" /> Desorganização financeira</label>
+          <label class="check"><input type="checkbox" name="motivacao" value="sucessao" /> Sucessão</label>
+          <label class="check"><input type="checkbox" name="motivacao" value="socio_investidor" /> Entrada de sócio ou investidor</label>
+          <label class="check"><input type="checkbox" name="motivacao" value="exigencia" /> Exigência de cliente, banco ou parceiro</label>
+          <label class="check"><input type="checkbox" name="motivacao" value="outro" /> Outro</label>
+          <input name="motivacao_outro" class="oculto" maxlength="200" placeholder="Conte brevemente" aria-label="Outro motivo" />
+        </fieldset>
+        <input type="text" name="site" class="armadilha" tabindex="-1" autocomplete="off" aria-hidden="true" />
+        <p class="erro oculto" id="erro-perfil" role="alert"></p>
+        <div class="acoes">
+          <button class="btn btn-primario" type="submit">Continuar</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="tela oculto" id="tela-perguntas">
+      <div class="progresso"><div class="progresso-barra" id="barra-perguntas"></div></div>
+      <p class="sobretitulo" id="etapa-rotulo"></p>
+      <h2 id="dim-nome"></h2>
+      <form id="form-dim" novalidate>
+        <div id="lista-perguntas"></div>
+        <p class="erro oculto" id="erro-dim" role="alert"></p>
+        <div class="acoes">
+          <button class="btn btn-secundario" type="button" id="btn-voltar">Voltar</button>
+          <button class="btn btn-primario" type="submit" id="btn-avancar">Continuar</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="tela oculto" id="tela-envio">
+      <div class="progresso"><div class="progresso-barra cheia"></div></div>
+      <h2>Quase lá</h2>
+      <p>Antes de ver o resultado, confirme o uso dos seus dados.</p>
+      <label class="check consentimento">
+        <input type="checkbox" id="consentimento" />
+        <span>Autorizo a Polímata Consultoria em GRC a tratar os dados informados para gerar este diagnóstico e entrar em contato sobre o resultado, conforme o <a href="privacidade.html" target="_blank" rel="noopener">aviso de privacidade</a>. Posso pedir a exclusão a qualquer momento.</span>
+      </label>
+      <p class="erro oculto" id="erro-envio" role="alert"></p>
+      <div class="acoes">
+        <button class="btn btn-secundario" type="button" id="btn-voltar-envio">Voltar</button>
+        <button class="btn btn-primario" type="button" id="btn-enviar">Ver meu resultado</button>
+      </div>
+    </section>
+
+    <section class="tela oculto" id="tela-resultado">
+      <p class="sobretitulo">Resultado do diagnóstico</p>
+      <h1 id="res-empresa"></h1>
+      <div class="cartao-nivel">
+        <div class="nivel-codigo" id="res-codigo"></div>
+        <div>
+          <div class="nivel-nome" id="res-nome"></div>
+          <p id="res-descricao"></p>
+        </div>
+      </div>
+      <div class="regua" aria-label="Régua de maturidade Polímata">
+        <div class="regua-passo" data-n="N1"><strong>N1</strong> Inicial</div>
+        <div class="regua-passo" data-n="N2"><strong>N2</strong> Informal</div>
+        <div class="regua-passo" data-n="N3"><strong>N3</strong> Padronizado</div>
+        <div class="regua-passo bloqueado" data-n="N4"><strong>N4</strong> Monitorado</div>
+        <div class="regua-passo bloqueado" data-n="N5"><strong>N5</strong> Otimizado</div>
+      </div>
+      <p class="discreto">Por ser uma autoavaliação, o nível máximo atribuído é N3. Os níveis N4 e N5 exigem verificação independente das práticas.</p>
+
+      <h2>Retrato por dimensão</h2>
+      <div id="res-dimensoes" class="barras"></div>
+
+      <h2>Pontos de atenção prioritários</h2>
+      <ol id="res-prioridades" class="prioridades"></ol>
+
+      <div class="cta">
+        <h3>Próximo passo: a conversa de devolutiva</h3>
+        <p>Em 30 minutos, apresentamos a leitura completa do seu diagnóstico e o que priorizar. Sem compromisso.</p>
+        <a class="btn btn-primario" id="btn-devolutiva" href="https://wa.me/5519997793378" rel="noopener noreferrer" target="_blank">Agendar a devolutiva</a>
+      </div>
+      <p class="discreto">Este resultado reflete as respostas informadas e não substitui uma avaliação independente.</p>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <p>Polímata Consultoria em GRC · <a href="privacidade.html">Aviso de privacidade</a></p>
+  </footer>
+
+  <script src="perguntas.js"></script>
+  <script src="diagnostico.js"></script>
+</body>
+</html>
