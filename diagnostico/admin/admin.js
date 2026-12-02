@@ -9,19 +9,19 @@
     auth: { storage: window.sessionStorage, persistSession: true, autoRefreshToken: true, storageKey: "polimata-diagnostico-admin" },
   });
 
-  var NIVEL = { N1: "N1 · Inicial", N2: "N2 · Informal", N3: "N3 · Padronizado" };
+  var NIVEL = {};
   var STATUS = { novo: "Novo", contatado: "Contatado", devolutiva: "Devolutiva feita", proposta: "Proposta enviada", cliente: "Virou cliente", descartado: "Descartado" };
   var ROTULO = {
     cargo: { socio: "Sócio(a)/proprietário(a)", diretor: "Diretor(a)", gestor: "Gestor(a)", outro: "Outro" },
     segmento: { industria: "Indústria", comercio: "Comércio", servicos: "Serviços", construcao: "Construção", agro: "Agronegócio", saude: "Saúde", tecnologia: "Tecnologia", outro: "Outro" },
     funcionarios: { ate9: "Até 9", "10a49": "10 a 49", "50a99": "50 a 99", "100a249": "100 a 249", "250a499": "250 a 499", "500mais": "500+" },
     cnpjs: { "1": "1", "2a3": "2 a 3", "4mais": "4 ou mais" },
-    familiar: { sim: "Sim", nao: "Não" },
-    socios: { "1": "1", "2": "2", "3a5": "3 a 5", "6mais": "6 ou mais" },
+    propriedade: { A1: "A1 · Dono único", A2: "A2 · Controlador com minoritários", A3: "A3 · Controle dividido" },
+    fase: { B1: "B1 · Inicial", B2: "B2 · Expansão", B3: "B3 · Maturidade" },
+    familia: { C0: "C0 · Não familiar", C1: "C1 · Fundadores", C2: "C2 · 2ª geração", C3: "C3 · 3ª geração ou ramos" },
     faturamento: { ate4_8: "Até R$ 4,8 mi", "4_8a30": "R$ 4,8 a 30 mi", "30a100": "R$ 30 a 100 mi", "100a300": "R$ 100 a 300 mi", "300mais": "Acima de R$ 300 mi" },
     motivacao: { crescimento: "Crescimento", organizacao: "Organizar a gestão", financeiro: "Desorganização financeira", sucessao: "Sucessão", socio_investidor: "Sócio/investidor", exigencia: "Exigência externa", outro: "Outro" },
   };
-  var RESP = { "0": "Não", "1": "Em parte/informal", "2": "Sim, com falhas", "3": "Sim, estruturado", ns: "Não sei", na: "Não se aplica" };
 
   function $(id) { return document.getElementById(id); }
   function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
@@ -111,7 +111,7 @@
       tr.appendChild(el("td", null, data(r.criado_em)));
       tr.appendChild(el("td", null, r.empresa));
       tr.appendChild(el("td", null, r.nome));
-      tr.appendChild(el("td", null, (NIVEL[r.nivel] || r.nivel) + " (" + r.pct + "%)"));
+      tr.appendChild(el("td", null, r.nivel + " (" + r.pct + ")"));
       tr.appendChild(el("td", null, r.alertas ? "⚠ " + r.alertas : "—"));
       tr.appendChild(el("td", null, STATUS[r.status] || r.status));
       tr.addEventListener("click", function () { abrir(r.id); });
@@ -193,7 +193,7 @@
     var dl = el("dl", "dl");
     [["Contato", p.nome + " · " + rot("cargo", p.cargo)], ["E-mail", p.email], ["WhatsApp", p.whatsapp || "—"],
      ["Cidade/UF", p.cidade_uf], ["Segmento", rot("segmento", p.segmento)], ["Colaboradores", rot("funcionarios", p.funcionarios)],
-     ["CNPJs no grupo", rot("cnpjs", p.cnpjs)], ["Familiar", rot("familiar", p.familiar)], ["Sócios", rot("socios", p.socios)],
+     ["CNPJs no grupo", rot("cnpjs", p.cnpjs)], ["Propriedade", rot("propriedade", p.propriedade)], ["Fase", rot("fase", p.fase)], ["Família", rot("familia", p.familia)],
      ["Faturamento", rot("faturamento", p.faturamento)], ["ERP", p.erp || "—"],
      ["Motivação", p.motivacao.map(function (m) { return rot("motivacao", m); }).join(", ") + (p.motivacao_outro ? " (" + p.motivacao_outro + ")" : "")],
      ["Recebido em", new Date(r.criado_em).toLocaleString("pt-BR")], ["Apagar após", data(r.apagar_apos) + " (se não virar cliente)"]
@@ -202,14 +202,15 @@
     c.appendChild(cx);
 
     // Resultado
-    c.appendChild(el("h2", null, "Resultado: " + (NIVEL[ri.nivel] || ri.nivel) + " · " + ri.geral_pct + "%"));
+    c.appendChild(el("h2", null, "Resultado: " + ri.nivel + " · índice " + ri.geral_pct));
+    if (ri.prioridades && ri.prioridades.length) c.appendChild(el("p", null, "Prioridades mostradas ao cliente: " + ri.prioridades.join(", ")));
     var barras = el("div", "barras");
     ri.dimensoes.forEach(function (d) {
       var linha = el("div", "barra-linha");
       linha.appendChild(el("span", "barra-nome", d.nome));
       var t = el("div", "barra-trilho"); var ch = el("div", "barra-cheia"); ch.style.width = (d.pct || 0) + "%"; t.appendChild(ch);
       linha.appendChild(t);
-      linha.appendChild(el("span", "barra-valor", d.pct === null ? "n/a" : d.pct + "%"));
+      linha.appendChild(el("span", "barra-valor", d.pct === null ? "n/a" : String(d.pct)));
       barras.appendChild(linha);
     });
     c.appendChild(barras);
@@ -229,9 +230,9 @@
       var h = el("tr"); var th = el("th", null, d.nome); th.colSpan = 2; h.appendChild(th); tbody.appendChild(h);
       d.perguntas.forEach(function (q) {
         var tr = el("tr");
-        tr.appendChild(el("td", null, q.id + ". " + q.t));
+        tr.appendChild(el("td", null, q.id + " " + q.t));
         var v = r.respostas[q.id];
-        var txt = q.opcoes ? (q.opcoes.filter(function (o) { return o.v === v; })[0] || {}).t || RESP[v] : RESP[v];
+        var txt = v === undefined ? "— (não conta para o perfil)" : v === "ns" ? "Não sei" : v + " · " + q.o[Number(v)];
         tr.appendChild(el("td", null, txt));
         tbody.appendChild(tr);
       });

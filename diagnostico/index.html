@@ -34,22 +34,24 @@
     </section>
 
     <section class="tela oculto" id="tela-intro">
-      <p class="sobretitulo">Polímata Consultoria em GRC</p>
-      <h1>Diagnóstico de Governança</h1>
-      <p class="lead">Em cerca de 15 minutos, você terá um retrato de como a sua empresa está em 9 dimensões da governança: da estratégia ao caixa, dos sócios à tecnologia.</p>
+      <p class="sobretitulo">Autodiagnóstico · Polímata Consultoria em GRC</p>
+      <h1>Em que estágio está a governança da sua empresa?</h1>
+      <p class="lead">Um retrato da governança da sua empresa, ajustado ao porte, à fase do negócio e à presença da família: uma empresa em fase inicial não precisa das mesmas estruturas de um grupo consolidado.</p>
       <ul class="lista-check">
-        <li>35 perguntas de múltipla escolha, sobre o que existe <strong>hoje</strong> na empresa.</li>
-        <li>Não existe resposta certa: responder com sinceridade é o que torna o resultado útil.</li>
-        <li>Ao final, você vê o nível de maturidade da empresa e os pontos de atenção prioritários.</li>
+        <li>Cerca de 10 minutos.</li>
+        <li>Marque uma opção por pergunta, pensando no que acontece <strong>de fato hoje</strong>, não no que está planejado.</li>
+        <li>Quando não souber, marque "Não sei": isso também diz muito sobre a governança.</li>
+        <li>Ao final, você vê o estágio de governança da empresa e as práticas prioritárias.</li>
       </ul>
-      <p class="discreto">As perguntas se baseiam em referências reconhecidas: Código das Melhores Práticas do IBGC, COSO, ISO 31000 e legislação brasileira. Trata-se de uma autoavaliação, não de uma auditoria.</p>
+      <p class="discreto">Baseado nas práticas recomendadas pelo IBGC para empresas de capital fechado, adaptadas pela Polímata ao porte e ao momento de cada empresa. É uma autoavaliação, não uma auditoria.</p>
       <button class="btn btn-primario" id="btn-comecar" type="button">Começar</button>
     </section>
 
     <section class="tela oculto" id="tela-perfil">
       <div class="progresso"><div class="progresso-barra" id="barra-perfil"></div></div>
-      <p class="sobretitulo">Etapa 1 de 11</p>
+      <p class="sobretitulo" id="etapa-perfil">Etapa 1</p>
       <h2>Sobre você e a empresa</h2>
+      <p class="discreto">As perguntas sobre a empresa não dão nota: elas definem quais práticas são esperadas para o momento dela.</p>
       <form id="form-perfil" novalidate>
         <div class="grade">
           <label>Seu nome *<input name="nome" required maxlength="120" autocomplete="name" /></label>
@@ -98,22 +100,6 @@
               <option value="4mais">4 ou mais</option>
             </select>
           </label>
-          <label>É uma empresa familiar? *
-            <select name="familiar" required>
-              <option value="">Selecione</option>
-              <option value="sim">Sim</option>
-              <option value="nao">Não</option>
-            </select>
-          </label>
-          <label>Número de sócios <span class="opcional">(opcional)</span>
-            <select name="socios">
-              <option value="">Prefiro não informar</option>
-              <option value="1">1</option>
-              <option value="2">2</option>
-              <option value="3a5">3 a 5</option>
-              <option value="6mais">6 ou mais</option>
-            </select>
-          </label>
           <label>Faturamento anual <span class="opcional">(opcional)</span>
             <select name="faturamento">
               <option value="">Prefiro não informar</option>
@@ -126,6 +112,7 @@
           </label>
           <label class="largo">Sistema de gestão (ERP) utilizado <span class="opcional">(opcional)</span><input name="erp" maxlength="80" placeholder="Ex.: TOTVS, SAP, Omie, planilhas…" /></label>
         </div>
+        <div id="perfil-eixos"></div>
         <fieldset class="motivos">
           <legend>O que motivou você a fazer este diagnóstico? * <span class="opcional">(marque quantas quiser)</span></legend>
           <label class="check"><input type="checkbox" name="motivacao" value="crescimento" /> A empresa está crescendo</label>
@@ -149,6 +136,7 @@
       <div class="progresso"><div class="progresso-barra" id="barra-perguntas"></div></div>
       <p class="sobretitulo" id="etapa-rotulo"></p>
       <h2 id="dim-nome"></h2>
+      <p class="discreto" id="dim-sub"></p>
       <form id="form-dim" novalidate>
         <div id="lista-perguntas"></div>
         <p class="erro oculto" id="erro-dim" role="alert"></p>
@@ -175,36 +163,45 @@
     </section>
 
     <section class="tela oculto" id="tela-resultado">
-      <p class="sobretitulo">Resultado do diagnóstico</p>
+      <p class="sobretitulo">Resultado do autodiagnóstico</p>
       <h1 id="res-empresa"></h1>
       <div class="cartao-nivel">
-        <div class="nivel-codigo" id="res-codigo"></div>
+        <div class="nivel-codigo" id="res-indice"></div>
         <div>
           <div class="nivel-nome" id="res-nome"></div>
           <p id="res-descricao"></p>
         </div>
       </div>
-      <div class="regua" aria-label="Régua de maturidade Polímata">
-        <div class="regua-passo" data-n="N1"><strong>N1</strong> Inicial</div>
-        <div class="regua-passo" data-n="N2"><strong>N2</strong> Informal</div>
-        <div class="regua-passo" data-n="N3"><strong>N3</strong> Padronizado</div>
-        <div class="regua-passo bloqueado" data-n="N4"><strong>N4</strong> Monitorado</div>
-        <div class="regua-passo bloqueado" data-n="N5"><strong>N5</strong> Otimizado</div>
+      <div class="regua" aria-label="Estágios de governança">
+        <div class="regua-passo" data-n="Embrionário"><strong>Embrionário</strong>0–19</div>
+        <div class="regua-passo" data-n="Inicial"><strong>Inicial</strong>20–39</div>
+        <div class="regua-passo" data-n="Básico"><strong>Básico</strong>40–59</div>
+        <div class="regua-passo" data-n="Sólido"><strong>Sólido</strong>60–79</div>
+        <div class="regua-passo bloqueado" data-n="Avançado"><strong>Avançado</strong>com verificação</div>
       </div>
-      <p class="discreto">Por ser uma autoavaliação, o nível máximo atribuído é N3. Os níveis N4 e N5 exigem verificação independente das práticas.</p>
+      <p class="discreto">Por ser uma autoavaliação, o estágio Avançado depende de verificação independente das práticas. Nomes dos estágios: IBGC; faixas de pontuação: Polímata.</p>
+
+      <div class="aviso oculto" id="res-opacidade"><strong>Muitas respostas "Não sei".</strong> A falta de visibilidade sobre as próprias práticas já é, em si, um achado de governança.</div>
 
       <h2>Retrato por dimensão</h2>
       <div id="res-dimensoes" class="barras"></div>
+      <p class="discreto oculto" id="res-nota-familia">Família Empresária é avaliada à parte e não entra no índice geral.</p>
 
-      <h2>Pontos de atenção prioritários</h2>
+      <h2>Práticas prioritárias</h2>
       <ol id="res-prioridades" class="prioridades"></ol>
+
+      <div class="oculto" id="bloco-proximo">
+        <h3>Para o próximo estágio</h3>
+        <p class="discreto">Práticas que ainda não são esperadas para o momento da empresa, mas vão ganhar importância:</p>
+        <ul id="res-proximo" class="lista-check"></ul>
+      </div>
 
       <div class="cta">
         <h3>Próximo passo: a conversa de devolutiva</h3>
         <p>Em 30 minutos, apresentamos a leitura completa do seu diagnóstico e o que priorizar. Sem compromisso.</p>
         <a class="btn btn-primario" id="btn-devolutiva" href="https://wa.me/5519997793378" rel="noopener noreferrer" target="_blank">Agendar a devolutiva</a>
       </div>
-      <p class="discreto">Este resultado reflete as respostas informadas e não substitui uma avaliação independente.</p>
+      <p class="discreto">Autodiagnóstico declaratório: o resultado reflete as respostas informadas e não substitui uma avaliação independente.</p>
     </section>
   </main>
 

@@ -1,74 +1,197 @@
-// Perguntas do Diagnóstico de Governança (Polímata).
-// Este arquivo contém só o texto das perguntas. Cálculo, pesos e análise
-// ficam no servidor da Polímata.
+// Perguntas do Autodiagnóstico de Governança (Polímata).
+// Só o texto. Pesos, exigibilidade por perfil, cálculo e análise ficam no
+// servidor da Polímata.
 window.DIAG = {
-  escala: [
-    { v: "0", t: "Não" },
-    { v: "1", t: "Em parte, de modo informal" },
-    { v: "2", t: "Sim, mas com falhas ou exceções" },
-    { v: "3", t: "Sim, de forma estruturada e regular" },
-    { v: "ns", t: "Não sei" },
+  perfil: [
+    { id: "propriedade", t: "Como está distribuída a propriedade?", opcoes: [
+      { v: "A1", t: "Um único dono (ou um casal)." },
+      { v: "A2", t: "Um sócio ou uma família controla, e há outros sócios minoritários." },
+      { v: "A3", t: "O controle é dividido entre dois ou mais sócios ou blocos de sócios." },
+    ]},
+    { id: "fase", t: "Em que momento está o negócio?", opcoes: [
+      { v: "B1", t: "Inicial: a gestão se concentra no fundador e poucas áreas têm gestor próprio." },
+      { v: "B2", t: "Expansão: a empresa cresce e já tem áreas com gestores dedicados." },
+      { v: "B3", t: "Maturidade: estrutura profissionalizada, várias áreas ou unidades, gestão por camadas." },
+    ]},
+    { id: "familia", t: "Qual a relação da empresa com a família?", opcoes: [
+      { v: "C0", t: "Não é empresa familiar." },
+      { v: "C1", t: "Familiar, ainda na geração dos fundadores." },
+      { v: "C2", t: "A segunda geração já está na sociedade ou na gestão." },
+      { v: "C3", t: "Terceira geração ou mais, ou ramos familiares com interesses distintos." },
+    ]},
   ],
   dimensoes: [
-    { id: "estrategia", nome: "Estratégia e direção", perguntas: [
-      { id: "E1", t: "A empresa tem objetivos definidos e escritos para os próximos anos?" },
-      { id: "E2", t: "Existe um plano com ações, responsáveis e prazos para atingir esses objetivos?" },
-      { id: "E3", t: "As metas são comunicadas à equipe e acompanhadas por indicadores?" },
+    { id: "D0", nome: "Fundamentos", sub: "Propósito, estratégia e gestão", perguntas: [
+      { id: "D0.1", t: "Propósito e valores da empresa", o: [
+        "Nunca foram definidos.",
+        "Existem na cabeça dos sócios, mas não estão escritos.",
+        "Estão escritos, mas quase ninguém se lembra deles no dia a dia.",
+        "Estão escritos e são comunicados à equipe.",
+        "Já serviram de critério em decisões reais nos últimos 12 meses." ] },
+      { id: "D0.2", t: "Planejamento estratégico", o: [
+        "Não há metas definidas; a empresa reage ao mercado.",
+        "As metas existem, mas só o dono as conhece.",
+        "Há metas anuais, basicamente de faturamento.",
+        "Há plano com metas, responsáveis e orçamento.",
+        "O plano é acompanhado com indicadores e revisado quando o cenário muda." ] },
+      { id: "D0.3", t: "Informação para decidir", o: [
+        "As decisões se baseiam no saldo bancário e na intuição.",
+        "Relatórios aparecem de vez em quando, sob demanda.",
+        "Há DRE mensal, mas chega tarde ou não é discutida.",
+        "DRE gerencial, fluxo de caixa e indicadores saem todo mês, no prazo.",
+        "Os indicadores são discutidos em reunião periódica e geram plano de ação." ] },
     ]},
-    { id: "socios", nome: "Sócios e decisão", perguntas: [
-      { id: "S1", na: "Há um único sócio", t: "Os sócios têm um acordo escrito sobre direitos, deveres e saída da sociedade?" },
-      { id: "S2", t: "As decisões estratégicas ficam registradas (atas, e-mails formais ou similares)?" },
-      { id: "S3", t: "Os sócios ou a direção se reúnem periodicamente, com pauta, para acompanhar o negócio?" },
-      { id: "S4", t: "Já se discutiu como a empresa continuaria se um sócio ou dirigente-chave se afastasse?" },
+    { id: "D1", nome: "Sócios e Propriedade", sub: "Contrato, acordo e patrimônio", perguntas: [
+      { id: "D1.1", t: "Contrato social", o: [
+        "Está desatualizado e não reflete quem decide nem quem é dono.",
+        "Está em dia, mas é um modelo padrão, sem regras próprias.",
+        "Foi revisado, mas não trata de regras de decisão entre sócios.",
+        "Reflete a realidade e define poderes de administração e quóruns.",
+        "É revisado periodicamente com assessoria e está alinhado ao acordo de sócios." ] },
+      { id: "D1.2", t: "Acordo de sócios", nota: "Conta para empresas com mais de um sócio.", o: [
+        "Não existe.",
+        "As regras foram combinadas verbalmente.",
+        "Está em elaboração ou cobre só parte dos temas.",
+        "Está assinado e trata de entrada, saída, sucessão e conflitos.",
+        "Está assinado, é conhecido por todos os sócios e é revisado periodicamente." ] },
+      { id: "D1.3", t: "Patrimônio dos sócios × patrimônio da empresa", o: [
+        "As contas pessoais e as da empresa se misturam.",
+        "As contas são separadas, mas a empresa paga despesas pessoais com frequência.",
+        "Há separação, mas as retiradas não seguem regra.",
+        "Há pró-labore definido e distribuição de lucros formalizada.",
+        "Há política de remuneração e distribuição aprovada pelos sócios e respeitada mesmo em anos difíceis." ] },
     ]},
-    { id: "patrimonio", nome: "Separação patrimonial", perguntas: [
-      { id: "P1", t: "As finanças dos sócios e as da empresa ficam em contas separadas?" },
-      { id: "P2", t: "A remuneração dos sócios (pró-labore e lucros) segue uma regra definida?" },
-      { id: "P3", na: "Não há esse tipo de operação", t: "Operações entre a empresa e sócios ou familiares (empréstimos, aluguéis) são formalizadas?" },
-      { id: "P4", t: "Todos os recebimentos de clientes entram em contas da própria empresa?" },
+    { id: "D2", nome: "Instâncias de Decisão", sub: "Fóruns, conselho e avaliação", perguntas: [
+      { id: "D2.1", t: "Onde as decisões estratégicas são tomadas", o: [
+        "O dono decide sozinho, no dia a dia.",
+        "Os sócios conversam informalmente quando surge o assunto.",
+        "Há reuniões periódicas, mas sem pauta nem ata.",
+        "Há reuniões periódicas com pauta, ata e acompanhamento das decisões.",
+        "Há calendário anual, material enviado com antecedência e pendências cobradas." ] },
+      { id: "D2.2", t: "Conselho consultivo ou de administração", nota: "Conta para empresas em expansão ou maturidade.", o: [
+        "Não há conselho nem apoio externo.",
+        "Os sócios ouvem mentores ou pessoas de confiança, informalmente.",
+        "Existe um conselho, formado só por sócios ou familiares.",
+        "Há conselho consultivo com ao menos um membro externo e reuniões regulares.",
+        "O conselho tem membro independente, regimento e avaliação periódica." ] },
+      { id: "D2.3", t: "Avaliação da gestão", nota: "Conta para empresas em expansão ou maturidade.", o: [
+        "Ninguém avalia formalmente o desempenho da gestão.",
+        "A avaliação acontece só quando algo dá errado.",
+        "Os resultados são revistos, mas sem critérios definidos.",
+        "Sócios ou conselho avaliam a diretoria anualmente, com base em metas.",
+        "A diretoria e o próprio fórum de decisão são avaliados, e a avaliação gera plano de desenvolvimento." ] },
     ]},
-    { id: "caixa", nome: "Caixa e capital de giro", perguntas: [
-      { id: "C1", t: "Até quanto tempo à frente a empresa enxerga o próprio caixa?",
-        opcoes: [
-          { v: "0", t: "Não fazemos projeção" },
-          { v: "1", t: "Até 30 dias" },
-          { v: "2", t: "De 30 a 90 dias" },
-          { v: "3", t: "Mais de 90 dias" },
-          { v: "ns", t: "Não sei" },
-        ] },
-      { id: "C2", t: "As contas bancárias são conferidas com o sistema ou os controles com regularidade?" },
-      { id: "C3", t: "Os recebimentos em atraso são acompanhados e cobrados com uma rotina definida?" },
-      { id: "C4", t: "A empresa sabe de quanto caixa mínimo precisa para operar e mantém essa reserva?" },
-      { id: "C5", na: "A empresa não tem empréstimos", t: "Empréstimos e financiamentos (saldo, juros e vencimentos) estão reunidos em um só lugar?" },
+    { id: "D3", nome: "Diretoria e Gestão", sub: "Papéis, alçadas e metas", perguntas: [
+      { id: "D3.1", t: "Papéis e responsabilidades", o: [
+        "Todo mundo faz um pouco de tudo; as funções não são claras.",
+        "As funções são conhecidas, mas não estão escritas.",
+        "Há organograma, mas ele não reflete a prática.",
+        "Organograma e responsabilidades estão definidos e atualizados.",
+        "Cada área tem responsável, atribuições escritas e indicadores próprios." ] },
+      { id: "D3.2", t: "Alçadas de aprovação", ajuda: "Quem pode aprovar compras, pagamentos, contratações e descontos, e até que valor.", o: [
+        "Não há regra: quem precisa compra, contrata ou paga.",
+        "Tudo passa pelo dono, o que gera gargalo.",
+        "Há limites combinados, mas não escritos.",
+        "Há matriz de alçadas escrita, por tipo de operação e valor.",
+        "A matriz está parametrizada no sistema e é revisada periodicamente." ] },
+      { id: "D3.3", t: "Metas e desempenho dos gestores", o: [
+        "Os gestores não têm metas definidas.",
+        "As metas são informais e mudam com frequência.",
+        "Há metas, mas sem acompanhamento sistemático.",
+        "Há metas acompanhadas e avaliação anual de desempenho.",
+        "Metas, avaliação e remuneração variável estão conectadas ao plano estratégico." ] },
     ]},
-    { id: "resultado", nome: "Resultado e planejamento", perguntas: [
-      { id: "R1", t: "A contabilidade é fechada todos os meses?" },
-      { id: "R2", t: "Os sócios recebem mensalmente um relatório de resultado que entendem?" },
-      { id: "R3", t: "A empresa tem um orçamento anual e o compara com o realizado?" },
-      { id: "R4", t: "A empresa conhece a margem de cada produto, serviço ou projeto?" },
-      { id: "R5", t: "O preço de venda é calculado a partir dos custos conhecidos?" },
+    { id: "D4", nome: "Riscos e Controles", sub: "Riscos, controles, números e dados", perguntas: [
+      { id: "D4.1", t: "Gestão de riscos", o: [
+        "Os riscos nunca foram discutidos de forma estruturada.",
+        "Os sócios conhecem os riscos, mas nada está registrado.",
+        "Os principais riscos foram listados uma vez.",
+        "Há mapa de riscos com responsáveis e planos de resposta.",
+        "O mapa é revisado periodicamente e reportado aos sócios ou ao conselho." ] },
+      { id: "D4.2", t: "Controles financeiros", o: [
+        "A mesma pessoa compra, aprova, paga e concilia.",
+        "O dono confere tudo pessoalmente, sem rotina definida.",
+        "Há alguma separação de funções, mas a conciliação bancária não é mensal.",
+        "Há segregação de funções e conciliação bancária mensal documentada.",
+        "Os controles-chave estão documentados, com evidência de execução e revisão periódica." ] },
+      { id: "D4.3", t: "Confiabilidade dos números", o: [
+        "A contabilidade serve basicamente para atender o fisco.",
+        "A contabilidade é feita, mas os sócios não confiam totalmente nos números.",
+        "Os balancetes são conciliados e revisados todo mês com a contabilidade.",
+        "Há revisão independente periódica das demonstrações.",
+        "Há auditoria independente anual e monitoramento interno dos controles." ] },
+      { id: "D4.4", t: "Tecnologia e dados pessoais", o: [
+        "As informações ficam em planilhas e e-mails, sem cópia de segurança.",
+        "Há sistema de gestão, mas os acessos são compartilhados e não há rotina de cópia de segurança.",
+        "Há sistema, cópia de segurança e acessos individuais, mas ninguém revisa quem acessa o quê.",
+        "Os acessos seguem a função de cada pessoa, a cópia de segurança é testada e a empresa sabe quais dados pessoais trata (LGPD).",
+        "Acessos e cópias de segurança são revisados periodicamente e há um responsável por privacidade e segurança da informação." ] },
     ]},
-    { id: "processos", nome: "Processos e controles", perguntas: [
-      { id: "PR1", t: "Os principais processos estão descritos e são conhecidos pela equipe?" },
-      { id: "PR2", t: "Existem limites de valor definidos para aprovar compras e pagamentos?" },
-      { id: "PR3", t: "As etapas de comprar, aprovar e pagar ficam com pessoas diferentes?" },
-      { id: "PR4", na: "A empresa não tem estoques nem ativos relevantes", t: "Os estoques e ativos são conferidos periodicamente?" },
+    { id: "D5", nome: "Conduta e Conflitos", sub: "Código, canal e partes relacionadas", perguntas: [
+      { id: "D5.1", t: "Código de conduta", o: [
+        "Não existe.",
+        "As regras de conduta são passadas verbalmente.",
+        "Existe um documento, mas a equipe não o conhece.",
+        "Existe, foi comunicado e todos assinaram ciência.",
+        "É reforçado com treinamentos e aplicado igualmente a todos, inclusive aos sócios." ] },
+      { id: "D5.2", t: "Canal de relato", o: [
+        "Não há canal; os problemas chegam por boato ou não chegam.",
+        "O dono diz que a porta está sempre aberta.",
+        "Existe um e-mail ou caixa de sugestões, sem garantia de sigilo.",
+        "Há canal com sigilo e anonimato, e os relatos são registrados.",
+        "Os relatos são apurados no prazo, por quem não tem conflito, e os resultados chegam aos sócios." ] },
+      { id: "D5.3", t: "Conflitos de interesse", ajuda: "Negócios com empresas de sócios ou parentes, contratação de familiares, fornecedores ligados a gestores.", o: [
+        "Acontecem sem nenhuma regra.",
+        "Acontecem, todos sabem, mas ninguém fala a respeito.",
+        "Há cuidado caso a caso, sem regra escrita.",
+        "Há regra escrita para transações com partes relacionadas.",
+        "As transações são aprovadas por quem não tem conflito e ficam registradas." ] },
     ]},
-    { id: "riscos", nome: "Riscos e conformidade", perguntas: [
-      { id: "RC1", t: "A empresa já listou os principais riscos que podem afetar o negócio, com um responsável por cada um?" },
-      { id: "RC2", t: "A situação fiscal (certidões, parcelamentos, obrigações) é acompanhada regularmente?" },
-      { id: "RC3", na: "A empresa não contrata prestadores PJ", t: "Os contratos com prestadores de serviço (PJ) passam por revisão de um especialista?" },
-      { id: "RC4", t: "A empresa tem regras de conduta escritas e um canal para relatos?" },
+    { id: "D7", nome: "Finanças e Caixa", sub: "Caixa, recebimentos, margem e orçamento", perguntas: [
+      { id: "D7.1", t: "Visibilidade do caixa", o: [
+        "Não há projeção; olha-se o saldo do dia.",
+        "Projeta-se o caixa de poucos dias, quando aperta.",
+        "Há fluxo de caixa projetado para o mês, atualizado de vez em quando.",
+        "Há fluxo de caixa projetado para 90 dias ou mais, atualizado toda semana.",
+        "A projeção orienta decisões (investimentos, prazos, captação) e há reserva mínima definida." ] },
+      { id: "D7.2", t: "Recebimentos e inadimplência", o: [
+        "Não se sabe ao certo quem está devendo.",
+        "Cobra-se quando o caixa aperta.",
+        "Os atrasos são controlados, mas sem rotina de cobrança.",
+        "Há rotina de cobrança e acompanhamento semanal dos atrasos.",
+        "Há política de crédito e cobrança, com prazo médio e inadimplência acompanhados por indicador." ] },
+      { id: "D7.3", t: "Margem e formação de preço", o: [
+        "O preço segue o mercado; a margem não é conhecida.",
+        "Há noção da margem geral, mas não por produto, serviço ou projeto.",
+        "O custo direto é calculado, mas as despesas indiretas não entram no preço.",
+        "O preço parte de custos completos e a margem é conhecida por produto, serviço ou projeto.",
+        "A margem é acompanhada todo mês e orienta o que vender, a que preço e para quem." ] },
+      { id: "D7.4", t: "Orçamento e dívidas", o: [
+        "Não há orçamento nem visão consolidada das dívidas.",
+        "As dívidas são conhecidas, mas não há orçamento.",
+        "Há orçamento anual, mas ele não é comparado com o realizado.",
+        "O orçamento é comparado todo mês com o realizado, e as dívidas estão consolidadas com juros e vencimentos.",
+        "Desvios do orçamento geram ação, e a estrutura de dívidas é revista periodicamente com os sócios." ] },
     ]},
-    { id: "pessoas", nome: "Pessoas e estrutura", perguntas: [
-      { id: "PE1", t: "Cada função tem responsabilidades definidas?" },
-      { id: "PE2", t: "Outras pessoas, além do dono, conseguem conduzir a operação por algumas semanas?" },
-      { id: "PE3", t: "Nos últimos dois anos, a empresa ouviu os colaboradores de forma estruturada (pesquisa de clima)?" },
-    ]},
-    { id: "tecnologia", nome: "Tecnologia e dados", perguntas: [
-      { id: "T1", t: "As informações da empresa ficam em um sistema de gestão, e não espalhadas em planilhas?" },
-      { id: "T2", t: "Cada pessoa acessa só o que precisa para sua função, e existe cópia de segurança dos dados?" },
-      { id: "T3", t: "A empresa sabe quais dados pessoais trata e com qual finalidade (LGPD)?" },
+    { id: "D6", nome: "Família Empresária", sub: "Familiares, sucessão e protocolo", familiar: true, perguntas: [
+      { id: "D6.1", t: "Familiares trabalhando na empresa", o: [
+        "Qualquer familiar pode entrar, em qualquer função.",
+        "Há um entendimento informal sobre quem entra.",
+        "Há critérios, mas são aplicados com exceções.",
+        "Há regras escritas de entrada, qualificação e remuneração de familiares.",
+        "As regras são aplicadas sem exceção e os familiares são avaliados como os demais." ] },
+      { id: "D6.2", t: "Sucessão", o: [
+        "O assunto nunca foi tratado.",
+        "Fala-se do assunto, mas não há plano.",
+        "Há um sucessor presumido, sem preparação estruturada.",
+        "Há plano de sucessão na gestão e na propriedade, com prazos.",
+        "O plano está em execução, com preparação dos sucessores e revisão periódica." ] },
+      { id: "D6.3", t: "Fórum e acordos da família", nota: "Conta a partir da segunda geração.", o: [
+        "Assuntos de família e de empresa se misturam.",
+        "A família conversa sobre a empresa só em ocasiões pontuais.",
+        "Há reuniões familiares, sem regras.",
+        "Há protocolo familiar ou reunião de família com pauta e regras.",
+        "Há conselho de família atuante e protocolo revisado periodicamente." ] },
     ]},
   ],
 };

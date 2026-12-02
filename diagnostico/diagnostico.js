@@ -5,20 +5,21 @@
   var CHAVE_PUBLICA = "sb_publishable_A0MpBjMJh-QuOoGXofEagA_rZ8h9RD1";
   var D = window.DIAG;
 
-  // O código do convite vem depois do "#": nunca é enviado em logs de servidor
-  // nem em cabeçalho de referência. Tiramos da barra de endereço logo ao abrir.
+  // O código do convite vem depois do "#": nunca vai para logs de servidor
+  // nem para cabeçalhos de referência. Sai da barra de endereço ao abrir.
   var token = (location.hash.match(/[#&]c=([A-Za-z0-9_-]{32,64})/) || [])[1] || null;
   if (location.hash) history.replaceState(null, "", location.pathname);
 
-  var estado = { perfil: null, respostas: {}, dim: 0, inicio: Date.now(), enviado: false };
+  var estado = { perfil: null, respostas: {}, etapas: [], passo: 0, enviado: false };
 
   function $(id) { return document.getElementById(id); }
+  function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
   function mostrar(id) {
     document.querySelectorAll(".tela").forEach(function (t) { t.classList.add("oculto"); });
     $(id).classList.remove("oculto");
     window.scrollTo(0, 0);
   }
-  function erro(id, msg) { var e = $(id); e.textContent = msg; e.classList.toggle("oculto", !msg); }
+  function erro(id, msg) { var e = $(id); e.textContent = msg || ""; e.classList.toggle("oculto", !msg); }
 
   function chamar(corpo) {
     return fetch(FUNCAO, {
@@ -27,8 +28,38 @@
       body: JSON.stringify(Object.assign({ token: token }, corpo)),
       credentials: "omit",
       referrerPolicy: "no-referrer",
-    }).then(function (r) { return r.json().then(function (j) { j._status = r.status; return j; }); });
+    }).then(function (r) { return r.json(); });
   }
+
+  // Quais perguntas valem para o perfil (as demais aparecem como "próximo estágio")
+  function conta(q, p) {
+    if (q.id === "D1.2") return p.propriedade !== "A1";
+    if (q.id === "D2.2" || q.id === "D2.3") return p.fase !== "B1";
+    if (q.id === "D6.3") return p.familia === "C2" || p.familia === "C3";
+    return true;
+  }
+  function montarEtapas(p) {
+    return D.dimensoes
+      .filter(function (d) { return !d.familiar || p.familia !== "C0"; })
+      .map(function (d) {
+        return { dim: d, perguntas: d.perguntas.filter(function (q) { return conta(q, p); }) };
+      });
+  }
+
+  // ---------- perfil: eixos A, B e C
+  var eixos = $("perfil-eixos");
+  D.perfil.forEach(function (e) {
+    var fs = el("fieldset", "pergunta");
+    fs.appendChild(el("legend", null, e.t + " *"));
+    e.opcoes.forEach(function (o) {
+      var l = el("label", "opcao");
+      var i = document.createElement("input");
+      i.type = "radio"; i.name = e.id; i.value = o.v;
+      l.appendChild(i); l.appendChild(el("span", null, o.t));
+      fs.appendChild(l);
+    });
+    eixos.appendChild(fs);
+  });
 
   // ---------- abertura
   if (!token) { mostrar("tela-convite"); return; }
@@ -48,25 +79,28 @@
   });
 
   $("btn-comecar").addEventListener("click", function () {
-    $("barra-perfil").style.width = (100 / 11) + "%";
+    $("barra-perfil").style.width = "8%";
     mostrar("tela-perfil");
   });
 
-  // ---------- perfil
   var fp = $("form-perfil");
   fp.querySelector('input[value="outro"]').addEventListener("change", function (e) {
     fp.motivacao_outro.classList.toggle("oculto", !e.target.checked);
   });
 
+  function marcado(nome) { var m = document.querySelector('input[name="' + nome + '"]:checked'); return m ? m.value : ""; }
+
   fp.addEventListener("submit", function (e) {
     e.preventDefault();
-    var obrig = ["nome", "cargo", "email", "empresa", "cidade_uf", "segmento", "funcionarios", "cnpjs", "familiar"];
+    var obrig = ["nome", "cargo", "email", "empresa", "cidade_uf", "segmento", "funcionarios", "cnpjs"];
     for (var i = 0; i < obrig.length; i++) {
       if (!fp[obrig[i]].value.trim()) { erro("erro-perfil", "Preencha os campos marcados com *."); fp[obrig[i]].focus(); return; }
     }
     if (!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(fp.email.value.trim())) { erro("erro-perfil", "Confira o e-mail."); fp.email.focus(); return; }
     var zap = fp.whatsapp.value.replace(/\D/g, "");
     if (zap && (zap.length < 10 || zap.length > 13)) { erro("erro-perfil", "Confira o WhatsApp (com DDD)."); fp.whatsapp.focus(); return; }
+    var prop = marcado("propriedade"), fase = marcado("fase"), fam = marcado("familia");
+    if (!prop || !fase || !fam) { erro("erro-perfil", "Responda as três perguntas sobre a empresa."); eixos.scrollIntoView(); return; }
     var motivos = Array.prototype.map.call(fp.querySelectorAll('input[name="motivacao"]:checked'), function (c) { return c.value; });
     if (!motivos.length) { erro("erro-perfil", "Marque pelo menos um motivo."); return; }
     erro("erro-perfil", "");
@@ -74,68 +108,70 @@
     estado.perfil = {
       nome: fp.nome.value, cargo: fp.cargo.value, email: fp.email.value, empresa: fp.empresa.value,
       cidade_uf: fp.cidade_uf.value, segmento: fp.segmento.value, funcionarios: fp.funcionarios.value,
-      cnpjs: fp.cnpjs.value, familiar: fp.familiar.value, motivacao: motivos,
+      cnpjs: fp.cnpjs.value, propriedade: prop, fase: fase, familia: fam, motivacao: motivos,
     };
     if (zap) estado.perfil.whatsapp = zap;
-    if (fp.socios.value) estado.perfil.socios = fp.socios.value;
     if (fp.faturamento.value) estado.perfil.faturamento = fp.faturamento.value;
     if (fp.erp.value.trim()) estado.perfil.erp = fp.erp.value;
     if (motivos.indexOf("outro") >= 0 && fp.motivacao_outro.value.trim()) estado.perfil.motivacao_outro = fp.motivacao_outro.value;
-    estado.dim = 0;
-    renderDim();
+
+    estado.etapas = montarEtapas(estado.perfil);
+    // Descarta respostas de perguntas que deixaram de valer (se o perfil mudou)
+    var validas = {};
+    estado.etapas.forEach(function (et) { et.perguntas.forEach(function (q) { validas[q.id] = true; }); });
+    Object.keys(estado.respostas).forEach(function (k) { if (!validas[k]) delete estado.respostas[k]; });
+    estado.passo = 0;
+    renderEtapa();
   });
 
   // ---------- perguntas por dimensão
-  function renderDim() {
-    var dim = D.dimensoes[estado.dim];
-    $("etapa-rotulo").textContent = "Etapa " + (estado.dim + 2) + " de 11 · Dimensão " + (estado.dim + 1) + " de " + D.dimensoes.length;
-    $("dim-nome").textContent = dim.nome;
-    $("barra-perguntas").style.width = ((estado.dim + 2) / 11 * 100) + "%";
+  function renderEtapa() {
+    var et = estado.etapas[estado.passo];
+    var total = estado.etapas.length + 1;
+    $("etapa-rotulo").textContent = "Etapa " + (estado.passo + 2) + " de " + total;
+    $("dim-nome").textContent = et.dim.nome;
+    $("dim-sub").textContent = et.dim.sub;
+    $("barra-perguntas").style.width = ((estado.passo + 2) / total * 100) + "%";
     var lista = $("lista-perguntas");
     lista.textContent = "";
-    dim.perguntas.forEach(function (p) {
-      var fs = document.createElement("fieldset");
-      fs.className = "pergunta";
-      var lg = document.createElement("legend");
-      lg.textContent = p.t;
-      fs.appendChild(lg);
-      var ops = (p.opcoes || D.escala).slice();
-      if (p.na) ops.push({ v: "na", t: "Não se aplica: " + p.na.toLowerCase() });
+    et.perguntas.forEach(function (q) {
+      var fs = el("fieldset", "pergunta");
+      fs.appendChild(el("legend", null, q.t));
+      if (q.ajuda) fs.appendChild(el("p", "ajuda", q.ajuda));
+      var ops = q.o.map(function (t, i) { return { v: String(i), t: t }; });
+      ops.push({ v: "ns", t: "Não sei" });
       ops.forEach(function (o) {
-        var l = document.createElement("label");
-        l.className = "opcao" + (o.v === "ns" || o.v === "na" ? " opcao-neutra" : "");
+        var l = el("label", "opcao" + (o.v === "ns" ? " opcao-neutra" : ""));
         var i = document.createElement("input");
-        i.type = "radio"; i.name = p.id; i.value = o.v;
-        if (estado.respostas[p.id] === o.v) i.checked = true;
-        var s = document.createElement("span");
-        s.textContent = o.t;
-        l.appendChild(i); l.appendChild(s);
+        i.type = "radio"; i.name = q.id; i.value = o.v;
+        if (estado.respostas[q.id] === o.v) i.checked = true;
+        l.appendChild(i); l.appendChild(el("span", null, o.t));
         fs.appendChild(l);
       });
       lista.appendChild(fs);
     });
-    $("btn-avancar").textContent = estado.dim === D.dimensoes.length - 1 ? "Concluir" : "Continuar";
+    $("btn-avancar").textContent = estado.passo === estado.etapas.length - 1 ? "Concluir" : "Continuar";
     erro("erro-dim", "");
     mostrar("tela-perguntas");
   }
 
   $("form-dim").addEventListener("submit", function (e) {
     e.preventDefault();
-    var dim = D.dimensoes[estado.dim];
-    for (var i = 0; i < dim.perguntas.length; i++) {
-      var marcado = document.querySelector('input[name="' + dim.perguntas[i].id + '"]:checked');
-      if (!marcado) { erro("erro-dim", "Responda todas as perguntas desta etapa."); return; }
-      estado.respostas[dim.perguntas[i].id] = marcado.value;
+    var et = estado.etapas[estado.passo];
+    for (var i = 0; i < et.perguntas.length; i++) {
+      var v = marcado(et.perguntas[i].id);
+      if (!v) { erro("erro-dim", "Responda todas as perguntas desta etapa."); return; }
+      estado.respostas[et.perguntas[i].id] = v;
     }
-    if (estado.dim < D.dimensoes.length - 1) { estado.dim++; renderDim(); }
+    if (estado.passo < estado.etapas.length - 1) { estado.passo++; renderEtapa(); }
     else { mostrar("tela-envio"); }
   });
 
   $("btn-voltar").addEventListener("click", function () {
-    if (estado.dim === 0) { mostrar("tela-perfil"); return; }
-    estado.dim--; renderDim();
+    if (estado.passo === 0) { mostrar("tela-perfil"); return; }
+    estado.passo--; renderEtapa();
   });
-  $("btn-voltar-envio").addEventListener("click", function () { renderDim(); });
+  $("btn-voltar-envio").addEventListener("click", function () { renderEtapa(); });
 
   // ---------- envio
   $("btn-enviar").addEventListener("click", function () {
@@ -145,7 +181,7 @@
     b.disabled = true; b.textContent = "Calculando…";
     chamar({
       acao: "enviar", perfil: estado.perfil, respostas: estado.respostas,
-      consentimento: true, hp: $("form-perfil").site.value,
+      consentimento: true, hp: fp.site.value,
     }).then(function (r) {
       if (r.ok && r.resultado) { estado.enviado = true; mostrarResultado(r.resultado); return; }
       b.disabled = false; b.textContent = "Ver meu resultado";
@@ -160,43 +196,48 @@
 
   function mostrarResultado(res) {
     $("res-empresa").textContent = estado.perfil.empresa;
-    $("res-codigo").textContent = res.nivel.codigo;
-    $("res-nome").textContent = res.nivel.nome;
-    $("res-descricao").textContent = res.nivel.descricao;
+    $("res-indice").textContent = res.indice;
+    $("res-nome").textContent = res.estagio.nome;
+    $("res-descricao").textContent = res.estagio.leitura;
     document.querySelectorAll(".regua-passo").forEach(function (p) {
-      p.classList.toggle("atual", p.getAttribute("data-n") === res.nivel.codigo);
+      p.classList.toggle("atual", p.getAttribute("data-n") === res.estagio.nome);
     });
+    $("res-opacidade").classList.toggle("oculto", !res.opacidade);
 
     var barras = $("res-dimensoes");
     barras.textContent = "";
+    var temFamilia = false;
     res.dimensoes.forEach(function (d) {
-      var linha = document.createElement("div");
-      linha.className = "barra-linha";
-      var nome = document.createElement("span");
-      nome.className = "barra-nome"; nome.textContent = d.nome;
-      var trilho = document.createElement("div");
-      trilho.className = "barra-trilho";
-      var cheio = document.createElement("div");
-      cheio.className = "barra-cheia";
-      cheio.style.width = (d.pct === null ? 0 : d.pct) + "%";
+      if (d.separada) temFamilia = true;
+      var linha = el("div", "barra-linha" + (d.separada ? " barra-separada" : ""));
+      linha.appendChild(el("span", "barra-nome", d.nome));
+      var trilho = el("div", "barra-trilho");
+      var cheio = el("div", "barra-cheia");
+      cheio.style.width = d.indice + "%";
       trilho.appendChild(cheio);
-      var val = document.createElement("span");
-      val.className = "barra-valor"; val.textContent = d.pct === null ? "n/a" : d.pct + "%";
-      linha.appendChild(nome); linha.appendChild(trilho); linha.appendChild(val);
+      linha.appendChild(trilho);
+      linha.appendChild(el("span", "barra-valor", String(d.indice)));
       barras.appendChild(linha);
     });
+    $("res-nota-familia").classList.toggle("oculto", !temFamilia);
 
     var ol = $("res-prioridades");
     ol.textContent = "";
     res.prioridades.forEach(function (p) {
-      var li = document.createElement("li");
-      var h = document.createElement("strong"); h.textContent = p.nome;
-      var t = document.createElement("p"); t.textContent = p.risco;
-      li.appendChild(h); li.appendChild(t);
+      var li = el("li");
+      li.appendChild(el("strong", null, p.titulo));
+      li.appendChild(el("span", "prioridade-dim", " · " + p.dimensao));
+      li.appendChild(el("p", null, p.porque));
       ol.appendChild(li);
     });
+    if (!res.prioridades.length) ol.appendChild(el("li", null, "Nenhuma prática abaixo do esperado para o momento da empresa, conforme declarado."));
 
-    var msg = "Olá, Juliana! Concluí o Diagnóstico de Governança da " + estado.perfil.empresa + " e gostaria de agendar a devolutiva.";
+    var prox = $("res-proximo");
+    prox.textContent = "";
+    res.proximo_estagio.forEach(function (t) { prox.appendChild(el("li", null, t)); });
+    $("bloco-proximo").classList.toggle("oculto", !res.proximo_estagio.length);
+
+    var msg = "Olá, Juliana! Concluí o autodiagnóstico de governança da " + estado.perfil.empresa + " e gostaria de agendar a devolutiva.";
     $("btn-devolutiva").href = "https://wa.me/5519997793378?text=" + encodeURIComponent(msg);
     mostrar("tela-resultado");
   }
