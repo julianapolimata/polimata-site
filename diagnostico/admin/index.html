@@ -105,12 +105,14 @@
             </label>
             <label class="largo">Observação interna<input name="observacao" maxlength="500" placeholder="Ex.: indicação do Fulano, conheci no evento X" /></label>
           </div>
+          <label class="check"><input type="checkbox" name="enviar_email" checked /> Enviar o convite por e-mail ao contato (remetente: Juliana · Polímata GRC)</label>
           <p class="discreto">Nome, e-mail e empresa aparecem já preenchidos para o contato. O convite só aceita respostas do e-mail informado.</p><p class="erro oculto" id="erro-convite" role="alert"></p>
           <div class="acoes"><button class="btn btn-primario" type="submit">Gerar link</button></div>
         </form>
         <div id="convite-gerado" class="caixa oculto">
           <h3>Link do convite</h3>
-          <p>Copie e envie ao contato. <strong>Este link só é mostrado agora</strong>: por segurança, o sistema guarda apenas uma assinatura dele. Se perder, gere outro.</p>
+          <p class="aviso-envio oculto" id="aviso-envio"></p>
+          <p>Se quiser, copie e envie também por WhatsApp. <strong>Este link só é mostrado agora</strong>: por segurança, o sistema guarda apenas uma assinatura dele. Se perder, gere outro.</p>
           <div class="link-gerado" id="link-gerado"></div>
           <button class="btn btn-primario" id="btn-copiar" type="button">Copiar link</button>
         </div>

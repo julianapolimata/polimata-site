@@ -181,3 +181,5 @@ input.travado { background: var(--cream); color: var(--cinza); cursor: not-allow
 .ajuda-cartao h3 { margin: 0 0 6px; font-size: 1.02rem; }
 .ajuda-cartao p { margin: 0 0 8px; font-size: 0.92rem; }
 .ajuda-ligado { color: var(--cinza); font-size: 0.82rem !important; margin: 0 !important; }
+.aviso-envio { font-weight: 600; color: var(--navy); margin-bottom: 8px; }
+.aviso-envio.erro { color: var(--erro); }

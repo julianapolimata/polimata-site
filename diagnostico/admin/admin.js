@@ -144,6 +144,19 @@
           await api({ acao: "cancelar_convite", id: c.id }); carregar();
         });
         td.appendChild(b);
+        var rb = el("button", "btn btn-secundario btn-pequeno", "Reenviar e-mail");
+        rb.type = "button";
+        rb.addEventListener("click", async function () {
+          if (!confirm("Reenviar o convite para " + c.contato_email + "? Um novo link será enviado e o anterior deixará de funcionar.")) return;
+          rb.disabled = true;
+          var r = null;
+          try { r = await api({ acao: "reenviar_convite", id: c.id }); } catch (e) { /* mensagem abaixo */ }
+          rb.disabled = false;
+          if (r && r.email_enviado) { alert("Convite reenviado para " + c.contato_email + "."); }
+          else if (r && r.link) { mostrarLink(r.link, false, c.contato_email); }
+          else { alert("Não foi possível reenviar este convite."); }
+        });
+        td.appendChild(rb);
       }
       tr.appendChild(td);
       tb.appendChild(tr);
@@ -158,12 +171,25 @@
     var r = await api({
       acao: "criar_convite", contato_nome: f.contato_nome.value, contato_email: f.contato_email.value,
       empresa: f.empresa.value, observacao: f.observacao.value, validade_dias: Number(f.validade_dias.value),
+      enviar_email: f.enviar_email.checked,
     });
-    $("link-gerado").textContent = r.link;
-    $("convite-gerado").classList.remove("oculto");
+    mostrarLink(r.link, r.email_enviado, f.contato_email.value.trim());
     f.reset();
     var d = await api({ acao: "listar" }); dados = d; renderRespostas(); renderConvites();
   });
+
+  // email_enviado: true (enviado), false (falhou), null (não pedido)
+  function mostrarLink(link, enviado, para) {
+    $("link-gerado").textContent = link;
+    var a = $("aviso-envio");
+    a.classList.toggle("oculto", enviado === null || enviado === undefined);
+    a.classList.toggle("erro", enviado === false);
+    a.textContent = enviado ? "Convite enviado por e-mail para " + para + "."
+      : "Não foi possível enviar o e-mail. Copie o link abaixo e envie ao contato.";
+    document.querySelector('.aba[data-aba="novo"]').click();
+    $("convite-gerado").classList.remove("oculto");
+    $("convite-gerado").scrollIntoView({ behavior: "smooth" });
+  }
 
   $("btn-copiar").addEventListener("click", function () {
     navigator.clipboard.writeText($("link-gerado").textContent).then(function () {
