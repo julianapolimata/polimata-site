@@ -34,7 +34,7 @@ window.DIAG = {
         "Há metas anuais, basicamente de faturamento.",
         "Há plano com metas, responsáveis e orçamento.",
         "O plano é acompanhado com indicadores e revisado quando o cenário muda." ] },
-      { id: "D0.3", t: "Informação para decidir", o: [
+      { id: "D0.3", t: "Relatórios gerenciais e indicadores", o: [
         "As decisões se baseiam no saldo bancário e na intuição.",
         "Relatórios aparecem de vez em quando, sob demanda.",
         "Há DRE mensal, mas chega tarde ou não é discutida.",
@@ -127,7 +127,7 @@ window.DIAG = {
         "Os acessos seguem a função de cada pessoa, a cópia de segurança é testada e a empresa sabe quais dados pessoais trata (LGPD).",
         "Acessos e cópias de segurança são revisados periodicamente e há um responsável por privacidade e segurança da informação." ] },
     ]},
-    { id: "D4", nome: "Riscos e Integridade", sub: "Conhecimento dos riscos do negócio, regras de conduta, canal de relato e cuidado com conflitos de interesse.", perguntas: [
+    { id: "D4", nome: "Riscos e Integridade", sub: "Conhecimento dos riscos do negócio, regras de conduta, canal de denúncias, conflitos de interesse e gestão de fornecedores.", perguntas: [
       { id: "D4.1", t: "Gestão de riscos", o: [
         "Os riscos nunca foram discutidos de forma estruturada.",
         "Os sócios conhecem os riscos, mas nada está registrado.",
@@ -140,7 +140,7 @@ window.DIAG = {
         "Existe um documento, mas a equipe não o conhece.",
         "Existe, foi comunicado e todos assinaram ciência.",
         "É reforçado com treinamentos e aplicado igualmente a todos, inclusive aos sócios." ] },
-      { id: "D5.2", t: "Canal de relato", o: [
+      { id: "D5.2", t: "Canal de denúncias", o: [
         "Não há canal; os problemas chegam por boato ou não chegam.",
         "Os sócios dizem que a porta está sempre aberta.",
         "Existe um e-mail ou caixa de sugestões, sem garantia de sigilo.",
@@ -152,6 +152,12 @@ window.DIAG = {
         "Há cuidado caso a caso, sem regra escrita.",
         "Há regra escrita para transações com partes relacionadas.",
         "As transações são aprovadas por quem não tem conflito e ficam registradas." ] },
+      { id: "D5.4", t: "Gestão de fornecedores", ajuda: "Como os fornecedores e prestadores de serviço são escolhidos e acompanhados.", o: [
+        "São escolhidos por indicação ou preço, sem nenhuma verificação.",
+        "Há cotação de preços, mas não se verifica quem é o fornecedor.",
+        "Os principais fornecedores passam por checagem cadastral (CNPJ, situação fiscal), sem rotina definida.",
+        "Há critérios de seleção e verificação de idoneidade, e os contratos têm cláusulas de conduta e anticorrupção.",
+        "Os fornecedores críticos são reavaliados periodicamente (entrega, riscos e conformidade), e o resultado orienta renovações." ] },
     ]},
     { id: "D7", nome: "Finanças e Caixa", sub: "Confiabilidade dos números, visibilidade do caixa, destino dos recursos, margem e orçamento.", perguntas: [
       { id: "D4.3", t: "Confiabilidade dos números", o: [
