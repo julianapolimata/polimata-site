@@ -406,7 +406,7 @@
       li.appendChild(el("p", null, p.porque));
       ol.appendChild(li);
     });
-    if (!res.prioridades.length) ol.appendChild(el("li", null, "De acordo com as respostas, todas as práticas esperadas para o momento da empresa estão atendidas."));
+    if (!res.prioridades.length) ol.appendChild(el("li", null, "De acordo com as respostas, todas as práticas esperadas para o perfil da empresa estão atendidas."));
 
     var aj = $("res-ajuda");
     aj.textContent = "";
