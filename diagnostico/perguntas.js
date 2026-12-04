@@ -5,8 +5,8 @@ window.DIAG = {
   perfil: [
     { id: "propriedade", t: "Como é composto o quadro societário?", opcoes: [
       { v: "A1", t: "Sócio único." },
-      { v: "A2", t: "Dois ou mais sócios, com participações iguais ou diferentes." },
-      { v: "A3", t: "Empresa familiar: as quotas pertencem a membros de uma mesma família, com ou sem sócios de fora dela." },
+      { v: "A2", t: "Sociedade com dois ou mais sócios, sem vínculo familiar entre eles." },
+      { v: "A3", t: "Empresa familiar: o capital pertence, total ou majoritariamente, a membros de uma mesma família." },
     ]},
     { id: "fase", t: "Como é a gestão do negócio?", opcoes: [
       { v: "B1", t: "Centralizada: os sócios conduzem a gestão diretamente, e a maioria das áreas não tem gestor próprio." },
