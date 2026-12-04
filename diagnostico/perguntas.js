@@ -42,7 +42,7 @@ window.DIAG = {
     ]},
     { id: "D1", nome: "Sócios e Propriedade", sub: "Regras da sociedade e separação entre o patrimônio dos sócios e o da empresa.", perguntas: [
       { id: "D1.1", t: "Contrato social", o: [
-        "Está desatualizado e não reflete a composição societária nem a forma de decisão.",
+        "Está desatualizado: não reflete a composição societária atual nem quem administra a empresa.",
         "Está atualizado, mas segue um modelo padrão, sem regras específicas.",
         "Foi revisado, mas não trata de regras de decisão entre sócios.",
         "Reflete a realidade e define poderes de administração e quóruns.",
