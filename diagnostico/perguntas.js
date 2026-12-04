@@ -10,8 +10,8 @@ window.DIAG = {
     ]},
     { id: "fase", t: "Como é a gestão do negócio?", opcoes: [
       { v: "B1", t: "Centralizada: os sócios conduzem a gestão diretamente, e a maioria das áreas não tem gestor próprio." },
-      { v: "B2", t: "Compartilhada: os sócios dividem a gestão com gestores nas principais áreas, que respondem diretamente a eles." },
-      { v: "B3", t: "Profissionalizada: há diretoria e gestores em várias áreas ou unidades, e os sócios atuam mais na estratégia do que na operação." },
+      { v: "B2", t: "Compartilhada: as principais áreas têm gestores próprios, que se reportam diretamente aos sócios." },
+      { v: "B3", t: "Profissionalizada: a empresa tem diretoria e gestores nas diversas áreas ou unidades, e os sócios se dedicam principalmente à estratégia." },
     ]},
     { id: "familia", t: "Qual a relação da empresa com a família?", opcoes: [
       { v: "C0", t: "Não é empresa familiar." },

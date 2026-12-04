@@ -217,3 +217,4 @@ body.admin .topo { position: sticky; top: 0; z-index: 20; }
 body.admin .topo-inner, body.admin .container { max-width: 1200px; }
 .tabela td.acoes-convite { white-space: nowrap; text-align: right; }
 .tabela td.acoes-convite .btn + .btn { margin-left: 6px; }
+.opcao-indisponivel { opacity: .45; cursor: not-allowed; }

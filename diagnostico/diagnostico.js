@@ -67,6 +67,18 @@
     eixos.appendChild(fs);
   });
 
+  // Coerência: quem declara "Empresa familiar" no quadro societário não pode marcar "Não é empresa familiar"
+  function coerenciaFamilia() {
+    var prop = document.querySelector('input[name="propriedade"]:checked');
+    var c0 = document.querySelector('input[name="familia"][value="C0"]');
+    if (!c0) return;
+    var bloquear = !!prop && prop.value === "A3";
+    if (bloquear && c0.checked) c0.checked = false;
+    c0.disabled = bloquear;
+    c0.parentNode.classList.toggle("opcao-indisponivel", bloquear);
+  }
+  eixos.addEventListener("change", coerenciaFamilia);
+
   // ---------- abertura
   if (!token) { mostrar("tela-convite"); return; }
   // A apresentação aparece na hora; a conferência do convite corre por trás
@@ -205,6 +217,7 @@
     if (!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(fp.email.value.trim())) { erro("erro-perfil", "Confira o e-mail."); fp.email.focus(); return; }
     var zap = fp.whatsapp.value.replace(/\D/g, "");
     if (zap && (zap.length < 10 || zap.length > 13)) { erro("erro-perfil", "Confira o WhatsApp (com DDD)."); fp.whatsapp.focus(); return; }
+    coerenciaFamilia();
     var prop = marcado("propriedade"), fase = marcado("fase"), fam = marcado("familia");
     if (!prop || !fase || !fam) { erro("erro-perfil", "Responda às três perguntas sobre a empresa."); eixos.scrollIntoView(); return; }
     var motivos = Array.prototype.map.call(fp.querySelectorAll('input[name="motivacao"]:checked'), function (c) { return c.value; });
