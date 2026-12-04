@@ -272,11 +272,7 @@
         var i = document.createElement("input");
         i.type = "radio"; i.name = q.id; i.value = o.v;
         if (estado.respostas[q.id] === o.v) i.checked = true;
-        var txt = el("span");
-      var m = e.id === "fase" ? o.t.match(/^([^:]+): (.+)$/) : null;
-      if (m) { txt.appendChild(el("strong", null, m[1] + ":")); txt.appendChild(document.createTextNode(" " + m[2])); }
-      else txt.textContent = o.t;
-      l.appendChild(i); l.appendChild(txt);
+        l.appendChild(i); l.appendChild(el("span", null, o.t));
         fs.appendChild(l);
       });
       lista.appendChild(fs);
