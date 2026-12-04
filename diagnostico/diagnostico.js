@@ -69,8 +69,10 @@
 
   // ---------- abertura
   if (!token) { mostrar("tela-convite"); return; }
-  chamar({ acao: "abrir" }).then(function (r) {
-    if (!r.ok) { guardar(null); mostrar("tela-convite"); return; }
+  // A apresentação aparece na hora; a conferência do convite corre por trás
+  // (a primeira chamada ao servidor pode levar alguns segundos).
+  var conviteOk = chamar({ acao: "abrir" }).then(function (r) {
+    if (!r.ok) { guardar(null); mostrar("tela-convite"); return false; }
     var f = $("form-perfil");
     if (r.prefill) {
       if (r.prefill.nome) f.nome.value = r.prefill.nome;
@@ -83,14 +85,20 @@
       f.email.classList.add("travado");
       $("nota-email").classList.remove("oculto");
     }
-    mostrar("tela-intro");
-  }).catch(function () { mostrar("tela-convite"); });
+    return true;
+  }).catch(function () { mostrar("tela-convite"); return false; });
+  mostrar("tela-intro");
 
   window.addEventListener("beforeunload", function (e) {
     if (estado.perfil && !estado.enviado) { e.preventDefault(); e.returnValue = ""; }
   });
 
-  $("btn-comecar").addEventListener("click", function () {
+  $("btn-comecar").addEventListener("click", async function () {
+    var b = this;
+    b.disabled = true; b.textContent = "Carregando…";
+    var ok = await conviteOk;
+    b.disabled = false; b.textContent = "Começar";
+    if (!ok) return;
     carregarCidades();
     $("barra-perfil").style.width = "8%";
     mostrar("tela-perfil");

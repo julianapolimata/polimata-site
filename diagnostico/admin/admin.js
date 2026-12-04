@@ -163,32 +163,51 @@
     });
   }
 
+  // O botão diz o que vai acontecer: enviar por e-mail ou só criar o link
+  function rotuloCriar() { $("btn-criar-convite").textContent = $("form-convite").enviar_email.checked ? "Enviar convite" : "Criar link"; }
+  $("form-convite").enviar_email.addEventListener("change", rotuloCriar);
+
   $("form-convite").addEventListener("submit", async function (e) {
     e.preventDefault();
-    var f = this;
+    var f = this, b = $("btn-criar-convite");
     if (!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(f.contato_email.value.trim())) { erro("erro-convite", "Informe o e-mail do contato: o convite é exclusivo dele."); return; }
     erro("erro-convite", "");
-    var r = await api({
-      acao: "criar_convite", contato_nome: f.contato_nome.value, contato_email: f.contato_email.value,
-      empresa: f.empresa.value, observacao: f.observacao.value, validade_dias: Number(f.validade_dias.value),
-      enviar_email: f.enviar_email.checked,
-    });
-    mostrarLink(r.link, r.email_enviado, f.contato_email.value.trim());
-    f.reset();
+    b.disabled = true; b.textContent = f.enviar_email.checked ? "Enviando…" : "Criando…";
+    var r = null;
+    try {
+      r = await api({
+        acao: "criar_convite", contato_nome: f.contato_nome.value, contato_email: f.contato_email.value,
+        empresa: f.empresa.value, observacao: f.observacao.value, validade_dias: Number(f.validade_dias.value),
+        enviar_email: f.enviar_email.checked,
+      });
+    } catch (e2) { /* mensagem abaixo */ }
+    b.disabled = false; rotuloCriar();
+    if (!r || !r.link) { erro("erro-convite", "Não foi possível criar o convite. Tente novamente."); return; }
+    mostrarLink(r.link, r.email_enviado, f.contato_email.value.trim(), r.expira_em);
+    f.reset(); rotuloCriar();
     var d = await api({ acao: "listar" }); dados = d; renderRespostas(); renderConvites();
   });
 
+  $("btn-outro-convite").addEventListener("click", function () {
+    $("convite-gerado").classList.add("oculto");
+    $("form-convite").classList.remove("oculto");
+  });
+
+  // Um card só com o resultado: situação do envio, link e próximos passos.
   // email_enviado: true (enviado), false (falhou), null (não pedido)
-  function mostrarLink(link, enviado, para) {
+  function mostrarLink(link, enviado, para, expira) {
     $("link-gerado").textContent = link;
     var a = $("aviso-envio");
-    a.classList.toggle("oculto", enviado === null || enviado === undefined);
     a.classList.toggle("erro", enviado === false);
-    a.textContent = enviado ? "Convite enviado por e-mail para " + para + "."
-      : "Não foi possível enviar o e-mail. Copie o link abaixo e envie ao contato.";
+    a.textContent = enviado ? "✓ Convite enviado por e-mail"
+      : enviado === false ? "O convite foi criado, mas o e-mail não foi enviado"
+      : "✓ Convite criado";
+    var validade = expira ? " · vale até " + new Date(expira).toLocaleDateString("pt-BR") : "";
+    $("convite-detalhe").textContent = (enviado === false ? "Copie o link abaixo e envie para " : "Para ") + para + validade;
     document.querySelector('.aba[data-aba="novo"]').click();
+    $("form-convite").classList.add("oculto");
     $("convite-gerado").classList.remove("oculto");
-    $("convite-gerado").scrollIntoView({ behavior: "smooth" });
+    window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
   $("btn-copiar").addEventListener("click", function () {

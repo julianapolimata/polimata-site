@@ -202,3 +202,12 @@ input.travado { background: var(--cream); color: var(--cinza); cursor: not-allow
 .medidor-passo.bloqueado .medidor-barra { background: none; border: 1px dashed #3A5675; box-sizing: border-box; }
 .credito { margin-top: 0; font-size: 0.72rem; }
 @media (max-width: 480px) { .medidor-passo { font-size: 0.58rem; letter-spacing: -0.01em; } }
+
+/* Convite criado: um card só */
+.convite-pronto .convite-status { font-family: 'Raleway', sans-serif; font-size: 1.25rem; font-weight: 600; color: var(--navy); margin: 0 0 2px; }
+.convite-pronto .convite-status.erro { color: var(--erro); }
+.convite-pronto #convite-detalhe { margin: 0 0 14px; }
+.link-linha { display: flex; gap: 8px; align-items: stretch; margin-bottom: 10px; }
+.link-linha .link-gerado { flex: 1; margin: 0; font-size: 0.78rem; padding: 10px 12px; }
+.link-linha .btn { white-space: nowrap; }
+@media (max-width: 480px) { .link-linha { flex-direction: column; } }
