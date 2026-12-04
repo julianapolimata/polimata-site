@@ -3,7 +3,7 @@
 // servidor da Polímata.
 window.DIAG = {
   perfil: [
-    { id: "propriedade", t: "Como está distribuída a propriedade?", opcoes: [
+    { id: "propriedade", t: "Como é composto o quadro societário?", opcoes: [
       { v: "A1", t: "Um único sócio (ou um casal de sócios)." },
       { v: "A2", t: "Um sócio ou uma família controla, e há outros sócios minoritários." },
       { v: "A3", t: "O controle é dividido entre dois ou mais sócios." },
