@@ -8,10 +8,10 @@ window.DIAG = {
       { v: "A2", t: "Controle de um sócio ou de uma família, com participação de minoritários." },
       { v: "A3", t: "Controle compartilhado entre dois ou mais sócios." },
     ]},
-    { id: "fase", t: "Em que momento está o negócio?", opcoes: [
-      { v: "B1", t: "Em estruturação: os sócios conduzem a gestão diretamente, e a maioria das áreas ainda não tem gestor próprio." },
-      { v: "B2", t: "Em expansão: a empresa está crescendo, e as principais áreas já têm gestores próprios, que respondem aos sócios." },
-      { v: "B3", t: "Consolidada: há diretoria e gestores em várias áreas ou unidades, e os sócios atuam mais na estratégia do que na operação." },
+    { id: "fase", t: "Como é a gestão do negócio?", opcoes: [
+      { v: "B1", t: "Centralizada: os sócios conduzem a gestão diretamente, e a maioria das áreas não tem gestor próprio." },
+      { v: "B2", t: "Compartilhada: os sócios dividem a gestão com gestores nas principais áreas, que respondem diretamente a eles." },
+      { v: "B3", t: "Profissionalizada: há diretoria e gestores em várias áreas ou unidades, e os sócios atuam mais na estratégia do que na operação." },
     ]},
     { id: "familia", t: "Qual a relação da empresa com a família?", opcoes: [
       { v: "C0", t: "Não é empresa familiar." },
@@ -68,13 +68,13 @@ window.DIAG = {
         "Há reuniões periódicas, mas sem pauta nem ata.",
         "Há reuniões periódicas com pauta, ata e acompanhamento das decisões.",
         "Há calendário anual, material enviado com antecedência e acompanhamento formal das pendências." ] },
-      { id: "D2.2", t: "Conselho consultivo ou de administração", nota: "Prática esperada para empresas em expansão ou consolidadas.", o: [
+      { id: "D2.2", t: "Conselho consultivo ou de administração", nota: "Prática esperada quando a gestão é compartilhada ou profissionalizada.", o: [
         "Não há conselho nem apoio externo.",
         "Os sócios ouvem mentores ou pessoas de confiança, informalmente.",
         "Existe um conselho, formado só por sócios ou familiares.",
         "Há conselho consultivo com ao menos um membro externo e reuniões regulares.",
         "O conselho tem membro independente, regimento e avaliação periódica." ] },
-      { id: "D2.3", t: "Avaliação da gestão", nota: "Prática esperada para empresas em expansão ou consolidadas.", o: [
+      { id: "D2.3", t: "Avaliação da gestão", nota: "Prática esperada quando a gestão é compartilhada ou profissionalizada.", o: [
         "Ninguém avalia formalmente o desempenho da gestão.",
         "A avaliação ocorre apenas quando surgem problemas.",
         "Os resultados são revistos, mas sem critérios definidos.",
