@@ -199,16 +199,16 @@
     var empresa = empresaDados ? empresaDados.empresa : fp.empresa.value.trim();
     var cidadeUf = empresaDados ? empresaDados.cidade_uf : (fp.cidade.value && fp.uf.value ? fp.cidade.value + "/" + fp.uf.value : "");
     if (!empresaDados && (!empresa || !cidadeUf)) {
-      if (fp.querySelector(".manual.oculto")) { erro("erro-perfil", "Aguarde a consulta do CNPJ terminar."); return; }
+      if (fp.querySelector(".manual.oculto")) { erro("erro-perfil", "Aguarde a conclusão da consulta do CNPJ."); return; }
       erro("erro-perfil", "Preencha a empresa, o estado e a cidade."); return;
     }
     if (!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(fp.email.value.trim())) { erro("erro-perfil", "Confira o e-mail."); fp.email.focus(); return; }
     var zap = fp.whatsapp.value.replace(/\D/g, "");
     if (zap && (zap.length < 10 || zap.length > 13)) { erro("erro-perfil", "Confira o WhatsApp (com DDD)."); fp.whatsapp.focus(); return; }
     var prop = marcado("propriedade"), fase = marcado("fase"), fam = marcado("familia");
-    if (!prop || !fase || !fam) { erro("erro-perfil", "Responda as três perguntas sobre a empresa."); eixos.scrollIntoView(); return; }
+    if (!prop || !fase || !fam) { erro("erro-perfil", "Responda às três perguntas sobre a empresa."); eixos.scrollIntoView(); return; }
     var motivos = Array.prototype.map.call(fp.querySelectorAll('input[name="motivacao"]:checked'), function (c) { return c.value; });
-    if (!motivos.length) { erro("erro-perfil", "Marque pelo menos um motivo."); return; }
+    if (!motivos.length) { erro("erro-perfil", "Selecione ao menos um motivo."); return; }
     erro("erro-perfil", "");
 
     estado.perfil = {
@@ -277,7 +277,7 @@
       else { estado.respostas[q.id] = v; }
     });
     if (faltam.length) {
-      erro("erro-dim", faltam.length === 1 ? "Falta responder a pergunta " + faltam[0] + "." : "Falta responder as perguntas " + faltam.slice(0, -1).join(", ") + " e " + faltam[faltam.length - 1] + ".");
+      erro("erro-dim", faltam.length === 1 ? "Responda à pergunta " + faltam[0] + "." : "Responda às perguntas " + faltam.slice(0, -1).join(", ") + " e " + faltam[faltam.length - 1] + ".");
       primeira.scrollIntoView({ behavior: "smooth", block: "center" });
       return;
     }
@@ -303,13 +303,13 @@
     }).then(function (r) {
       if (r.ok && r.resultado) { estado.enviado = true; guardar(null); mostrarResultado(r.resultado); return; }
       b.disabled = false; b.textContent = "Ver meu resultado";
-      if (r.erro === "convite_invalido") { guardar(null); erro("erro-envio", "Este convite expirou ou já foi utilizado. Fale com a Polímata."); }
+      if (r.erro === "convite_invalido") { guardar(null); erro("erro-envio", "Este convite expirou ou já foi utilizado. Entre em contato com a Polímata."); }
       else if (r.erro === "email_diferente") erro("erro-envio", "Este convite é exclusivo do e-mail para o qual foi enviado.");
-      else if (r.erro === "dados_invalidos") erro("erro-envio", "Alguma informação não foi aceita. Volte e confira os dados.");
+      else if (r.erro === "dados_invalidos") erro("erro-envio", "Algumas informações não foram aceitas. Revise os dados e tente novamente.");
       else erro("erro-envio", "Não foi possível enviar agora. Tente novamente em instantes.");
     }).catch(function () {
       b.disabled = false; b.textContent = "Ver meu resultado";
-      erro("erro-envio", "Sem conexão. Verifique a internet e tente novamente.");
+      erro("erro-envio", "Não foi possível conectar. Verifique sua internet e tente novamente.");
     });
   });
 
@@ -382,7 +382,7 @@
       li.appendChild(el("p", null, p.porque));
       ol.appendChild(li);
     });
-    if (!res.prioridades.length) ol.appendChild(el("li", null, "Nenhuma prática abaixo do esperado para o momento da empresa, conforme declarado."));
+    if (!res.prioridades.length) ol.appendChild(el("li", null, "De acordo com as respostas, todas as práticas esperadas para o momento da empresa estão atendidas."));
 
     var aj = $("res-ajuda");
     aj.textContent = "";
