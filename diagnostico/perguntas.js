@@ -9,9 +9,9 @@ window.DIAG = {
       { v: "A3", t: "O controle é dividido entre dois ou mais sócios." },
     ]},
     { id: "fase", t: "Em que momento está o negócio?", opcoes: [
-      { v: "B1", t: "Inicial: a gestão se concentra no(s) sócio(s) e poucas áreas têm gestor próprio." },
-      { v: "B2", t: "Expansão: a empresa cresce e já tem áreas com gestores dedicados." },
-      { v: "B3", t: "Maturidade: estrutura profissionalizada, várias áreas ou unidades, gestão por camadas." },
+      { v: "B1", t: "Centralizada: a gestão se concentra no(s) sócio(s) e poucas áreas têm gestor próprio." },
+      { v: "B2", t: "Em expansão: a empresa cresce e já tem áreas com gestores dedicados." },
+      { v: "B3", t: "Consolidada: estrutura profissionalizada, várias áreas ou unidades, gestão por camadas." },
     ]},
     { id: "familia", t: "Qual a relação da empresa com a família?", opcoes: [
       { v: "C0", t: "Não é empresa familiar." },
