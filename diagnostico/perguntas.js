@@ -13,11 +13,10 @@ window.DIAG = {
       { v: "B2", t: "Compartilhada: as principais áreas têm gestores próprios, que se reportam diretamente aos sócios." },
       { v: "B3", t: "Profissionalizada: a empresa tem diretoria e gestores nas diversas áreas ou unidades, e os sócios se dedicam principalmente à estratégia." },
     ]},
-    { id: "familia", t: "Qual a relação da empresa com a família?", opcoes: [
-      { v: "C0", t: "Não é empresa familiar." },
-      { v: "C1", t: "Empresa familiar, ainda na geração fundadora." },
-      { v: "C2", t: "A segunda geração já está na sociedade ou na gestão." },
-      { v: "C3", t: "Terceira geração ou mais, ou ramos familiares com interesses distintos." },
+    { id: "familia", t: "Qual é a participação da família na empresa?", opcoes: [
+      { v: "C1", t: "Apenas a geração fundadora participa da sociedade e da gestão." },
+      { v: "C2", t: "A segunda geração já participa da sociedade ou da gestão." },
+      { v: "C3", t: "A terceira geração (ou seguintes) já participa, ou há ramos familiares com interesses distintos." },
     ]},
   ],
   dimensoes: [

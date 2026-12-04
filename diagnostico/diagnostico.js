@@ -55,7 +55,7 @@
   // ---------- perfil: eixos A, B e C
   var eixos = $("perfil-eixos");
   D.perfil.forEach(function (e) {
-    var fs = el("fieldset", "eixo-perfil");
+    var fs = el("fieldset", "eixo-perfil"); fs.id = "eixo-" + e.id;
     fs.appendChild(el("legend", null, e.t + " *"));
     e.opcoes.forEach(function (o) {
       var l = el("label", "opcao");
@@ -71,16 +71,14 @@
     eixos.appendChild(fs);
   });
 
-  // Coerência: quem declara "Empresa familiar" no quadro societário não pode marcar "Não é empresa familiar"
+  // A pergunta sobre a família só aparece para empresa familiar (A3);
+  // nos demais casos, a empresa é tratada como não familiar (C0).
   function coerenciaFamilia() {
-    var prop = document.querySelector('input[name="propriedade"]:checked');
-    var c0 = document.querySelector('input[name="familia"][value="C0"]');
-    if (!c0) return;
-    var bloquear = !!prop && prop.value === "A3";
-    if (bloquear && c0.checked) c0.checked = false;
-    c0.disabled = bloquear;
-    c0.parentNode.classList.toggle("opcao-indisponivel", bloquear);
+    var familiar = marcado("propriedade") === "A3";
+    $("eixo-familia").classList.toggle("oculto", !familiar);
+    if (!familiar) document.querySelectorAll('input[name="familia"]').forEach(function (r) { r.checked = false; });
   }
+  coerenciaFamilia();
   eixos.addEventListener("change", coerenciaFamilia);
 
   // ---------- abertura
@@ -222,8 +220,8 @@
     var zap = fp.whatsapp.value.replace(/\D/g, "");
     if (zap && (zap.length < 10 || zap.length > 13)) { erro("erro-perfil", "Confira o WhatsApp (com DDD)."); fp.whatsapp.focus(); return; }
     coerenciaFamilia();
-    var prop = marcado("propriedade"), fase = marcado("fase"), fam = marcado("familia");
-    if (!prop || !fase || !fam) { erro("erro-perfil", "Responda às três perguntas sobre a empresa."); eixos.scrollIntoView(); return; }
+    var prop = marcado("propriedade"), fase = marcado("fase"), fam = prop === "A3" ? marcado("familia") : "C0";
+    if (!prop || !fase || !fam) { erro("erro-perfil", "Responda às perguntas sobre a empresa."); eixos.scrollIntoView(); return; }
     var motivos = Array.prototype.map.call(fp.querySelectorAll('input[name="motivacao"]:checked'), function (c) { return c.value; });
     if (!motivos.length) { erro("erro-perfil", "Selecione ao menos um motivo."); return; }
     erro("erro-perfil", "");
