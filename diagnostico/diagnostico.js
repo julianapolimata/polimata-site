@@ -390,7 +390,7 @@
       var c = el("div", "ajuda-cartao");
       c.appendChild(el("h3", null, a.nome));
       c.appendChild(el("p", null, a.descricao));
-      c.appendChild(el("p", "ajuda-ligado", "Ligado a: " + a.praticas.join(" · ")));
+      c.appendChild(el("p", "ajuda-ligado", "Práticas relacionadas: " + a.praticas.join(" · ")));
       aj.appendChild(c);
     });
     $("bloco-ajuda").classList.toggle("oculto", !(res.ajuda && res.ajuda.length));

@@ -9,7 +9,7 @@ window.DIAG = {
       { v: "A3", t: "Controle compartilhado entre dois ou mais sócios." },
     ]},
     { id: "fase", t: "Em que momento está o negócio?", opcoes: [
-      { v: "B1", t: "Centralizada: a gestão se concentra no(s) sócio(s) e poucas áreas têm gestor próprio." },
+      { v: "B1", t: "Centralizada: a gestão está nas mãos do(s) sócio(s) e poucas áreas têm gestor próprio." },
       { v: "B2", t: "Em expansão: a empresa cresce e já tem áreas com gestores dedicados." },
       { v: "B3", t: "Consolidada: estrutura profissionalizada, várias áreas ou unidades, gestão por camadas." },
     ]},
@@ -41,7 +41,7 @@ window.DIAG = {
         "DRE gerencial, fluxo de caixa e indicadores são produzidos mensalmente, no prazo.",
         "Os indicadores são discutidos em reunião periódica e geram plano de ação." ] },
     ]},
-    { id: "D1", nome: "Sócios e Propriedade", sub: "Regras entre os sócios e separação entre o patrimônio deles e o da empresa.", perguntas: [
+    { id: "D1", nome: "Sócios e Propriedade", sub: "Regras da sociedade e separação entre o patrimônio dos sócios e o da empresa.", perguntas: [
       { id: "D1.1", t: "Contrato social", o: [
         "Está desatualizado e não reflete a composição societária nem a forma de decisão.",
         "Está atualizado, mas segue um modelo padrão, sem regras específicas.",
@@ -79,7 +79,7 @@ window.DIAG = {
         "A avaliação ocorre apenas quando surgem problemas.",
         "Os resultados são revistos, mas sem critérios definidos.",
         "Sócios ou conselho avaliam a diretoria anualmente, com base em metas.",
-        "A diretoria e o próprio fórum de decisão são avaliados, e a avaliação gera plano de desenvolvimento." ] },
+        "A diretoria e o próprio fórum de decisão são avaliados, e o resultado gera plano de desenvolvimento." ] },
     ]},
     { id: "D3", nome: "Diretoria e Gestão", sub: "Papéis, limites de aprovação e metas de quem conduz a empresa.", perguntas: [
       { id: "D3.1", t: "Papéis e responsabilidades", o: [
@@ -111,9 +111,9 @@ window.DIAG = {
       { id: "D8.2", t: "Controles nas áreas críticas", ajuda: "Compras, pagamentos, folha, estoques, fiscal.", o: [
         "Não há controles definidos; a empresa depende da confiança nas pessoas.",
         "Há conferências pontuais, sem periodicidade definida.",
-        "Há controles em algumas áreas, mas sem registro de que foram feitos.",
+        "Há controles em algumas áreas, mas sem registro de execução.",
         "As áreas críticas têm controles com responsável, frequência e evidência.",
-        "Os controles estão ligados aos riscos de cada processo (matriz de riscos e controles) e são revistos quando o processo muda." ] },
+        "Os controles estão ligados aos riscos de cada processo (matriz de riscos e controles) e são revistos a cada mudança." ] },
       { id: "D4.2", t: "Controles financeiros", o: [
         "A mesma pessoa compra, aprova, paga e concilia.",
         "Os sócios conferem tudo pessoalmente, sem rotina definida.",
@@ -122,7 +122,7 @@ window.DIAG = {
         "Os controles-chave estão documentados, com evidência de execução e revisão periódica." ] },
       { id: "D4.4", t: "Tecnologia e dados pessoais", o: [
         "As informações ficam em planilhas e e-mails, sem cópia de segurança.",
-        "Há sistema de gestão, mas os acessos são compartilhados e não há rotina de cópia de segurança.",
+        "Há sistema de gestão, mas os acessos são compartilhados e não existe rotina de cópia de segurança.",
         "Há sistema, cópia de segurança e acessos individuais, mas ninguém revisa quem acessa o quê.",
         "Os acessos seguem a função de cada pessoa, a cópia de segurança é testada e a empresa sabe quais dados pessoais trata (LGPD).",
         "Acessos e cópias de segurança são revisados periodicamente e há um responsável por privacidade e segurança da informação." ] },
@@ -138,14 +138,14 @@ window.DIAG = {
         "Não existe.",
         "As regras de conduta são transmitidas verbalmente.",
         "Existe um documento, mas a equipe não o conhece.",
-        "Existe, foi comunicado e todos assinaram ciência.",
+        "Existe, foi comunicado e todos assinaram termo de ciência.",
         "É reforçado com treinamentos e aplicado igualmente a todos, inclusive aos sócios." ] },
       { id: "D5.2", t: "Canal de denúncias", o: [
         "Não há canal; os problemas chegam por meios informais, quando chegam.",
         "Os sócios são acessíveis e se colocam à disposição.",
         "Existe um e-mail ou caixa de sugestões, sem garantia de sigilo.",
         "Há canal com sigilo e anonimato, e os relatos são registrados.",
-        "Os relatos são apurados no prazo, por quem não tem conflito, e os resultados chegam aos sócios." ] },
+        "Os relatos são apurados no prazo, por quem não tem conflito, e os resultados são reportados aos sócios." ] },
       { id: "D5.3", t: "Conflitos de interesse", ajuda: "Negócios com empresas de sócios ou parentes, contratação de familiares, fornecedores ligados a gestores.", o: [
         "Acontecem sem nenhuma regra.",
         "Acontecem e são conhecidos, mas o tema não é discutido.",
@@ -176,7 +176,7 @@ window.DIAG = {
         "Não há clareza: os recursos entram e saem sem registro de destino.",
         "As saídas relevantes (folha, fornecedores) são conhecidas, mas as demais não são acompanhadas.",
         "As saídas são registradas, mas sem separar por natureza.",
-        "As saídas são classificadas e conferidas todo mês, e os sócios sabem quanto foi para operação, impostos, dívidas, investimentos e retiradas.",
+        "As saídas são classificadas e conferidas todo mês, e os sócios sabem quanto foi destinado a operação, impostos, dívidas, investimentos e retiradas.",
         "O destino dos recursos é comparado com o orçado e orienta decisões de corte, investimento e distribuição aos sócios." ] },
       { id: "D7.2", t: "Recebimentos e inadimplência", o: [
         "Não há controle claro dos clientes inadimplentes.",
@@ -200,7 +200,7 @@ window.DIAG = {
     { id: "D6", nome: "Família Empresária", sub: "Regras para familiares na empresa, sucessão e acordos da família.", familiar: true, perguntas: [
       { id: "D6.1", t: "Familiares trabalhando na empresa", o: [
         "Qualquer familiar pode entrar, em qualquer função.",
-        "Há um entendimento informal sobre quem entra.",
+        "Há um entendimento informal sobre o ingresso de familiares.",
         "Há critérios, mas são aplicados com exceções.",
         "Há regras escritas de entrada, qualificação e remuneração de familiares.",
         "As regras são aplicadas sem exceção e os familiares são avaliados como os demais." ] },
