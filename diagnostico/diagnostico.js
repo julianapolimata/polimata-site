@@ -61,7 +61,11 @@
       var l = el("label", "opcao");
       var i = document.createElement("input");
       i.type = "radio"; i.name = e.id; i.value = o.v;
-      l.appendChild(i); l.appendChild(el("span", null, o.t));
+      var txt = el("span");
+      var m = e.id === "fase" ? o.t.match(/^([^:]+): (.+)$/) : null;
+      if (m) { txt.appendChild(el("strong", null, m[1] + ":")); txt.appendChild(document.createTextNode(" " + m[2])); }
+      else txt.textContent = o.t;
+      l.appendChild(i); l.appendChild(txt);
       fs.appendChild(l);
     });
     eixos.appendChild(fs);
@@ -269,7 +273,11 @@
         var i = document.createElement("input");
         i.type = "radio"; i.name = q.id; i.value = o.v;
         if (estado.respostas[q.id] === o.v) i.checked = true;
-        l.appendChild(i); l.appendChild(el("span", null, o.t));
+        var txt = el("span");
+      var m = e.id === "fase" ? o.t.match(/^([^:]+): (.+)$/) : null;
+      if (m) { txt.appendChild(el("strong", null, m[1] + ":")); txt.appendChild(document.createTextNode(" " + m[2])); }
+      else txt.textContent = o.t;
+      l.appendChild(i); l.appendChild(txt);
         fs.appendChild(l);
       });
       lista.appendChild(fs);

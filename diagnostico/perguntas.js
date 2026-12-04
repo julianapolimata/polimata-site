@@ -9,7 +9,7 @@ window.DIAG = {
       { v: "A3", t: "Empresa familiar: o capital pertence, total ou majoritariamente, a membros de uma mesma família." },
     ]},
     { id: "fase", t: "Como é a gestão do negócio?", opcoes: [
-      { v: "B1", t: "Centralizada: os sócios conduzem a gestão diretamente, e a maioria das áreas não tem gestor próprio." },
+      { v: "B1", t: "Centralizada: os sócios conduzem a gestão diretamente, e poucas áreas (ou nenhuma) têm gestor próprio." },
       { v: "B2", t: "Compartilhada: as principais áreas têm gestores próprios, que se reportam diretamente aos sócios." },
       { v: "B3", t: "Profissionalizada: a empresa tem diretoria e gestores nas diversas áreas ou unidades, e os sócios se dedicam principalmente à estratégia." },
     ]},
