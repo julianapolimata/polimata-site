@@ -280,13 +280,16 @@
     // Respostas, pergunta a pergunta
     c.appendChild(el("h2", null, "Respostas"));
     var tab = el("table", "tabela"); var tbody = el("tbody");
+    // Até a v8, a escala tinha 5 níveis (0 a 4); a partir da v9, 4 níveis (0 a 3)
+    var escalaAntiga = Number((String(ri.versao || "").match(/-v(\d+)$/) || [0, 0])[1]) < 9;
     window.DIAG.dimensoes.forEach(function (d) {
       var h = el("tr"); var th = el("th", null, d.nome); th.colSpan = 2; h.appendChild(th); tbody.appendChild(h);
       d.perguntas.forEach(function (q) {
         var tr = el("tr");
         tr.appendChild(el("td", null, q.id + " " + q.t));
         var v = r.respostas[q.id];
-        var txt = v === undefined ? "— (não conta para o perfil)" : v === "ns" ? "Não sei" : v + " · " + q.o[Number(v)];
+        var txt = v === undefined ? "— (não conta para o perfil)" : v === "ns" ? "Não sei"
+          : escalaAntiga ? "Nível " + v + " de 0 a 4 (versão anterior)" : v + " · " + q.o[Number(v)];
         tr.appendChild(el("td", null, txt));
         tbody.appendChild(tr);
       });

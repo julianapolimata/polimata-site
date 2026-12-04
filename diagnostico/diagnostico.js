@@ -40,16 +40,21 @@
   // Quais perguntas valem para o perfil (as demais aparecem como "próximo estágio")
   function conta(q, p) {
     if (q.id === "D1.2") return p.propriedade !== "A1";
-    if (q.id === "D2.2" || q.id === "D2.3") return p.fase !== "B1";
+    if (q.id === "D2.2") return p.fase !== "B1";
     if (q.id === "D6.3") return p.familia === "C2" || p.familia === "C3";
     return true;
   }
   function montarEtapas(p) {
-    return D.dimensoes
-      .filter(function (d) { return !d.familiar || p.familia !== "C0"; })
-      .map(function (d) {
-        return { dim: d, perguntas: d.perguntas.filter(function (q) { return conta(q, p); }) };
-      });
+    return D.etapas.map(function (et) {
+      var grupos = et.dims
+        .map(function (id) { return D.dimensoes.filter(function (d) { return d.id === id; })[0]; })
+        .filter(function (d) { return !d.familiar || p.familia !== "C0"; })
+        .map(function (d) { return { dim: d, perguntas: d.perguntas.filter(function (q) { return conta(q, p); }) }; })
+        .filter(function (g) { return g.perguntas.length; });
+      var perguntas = [];
+      grupos.forEach(function (g) { perguntas = perguntas.concat(g.perguntas); });
+      return { etapa: et, grupos: grupos, perguntas: perguntas };
+    });
   }
 
   // ---------- perfil: eixos A, B e C
@@ -250,15 +255,18 @@
     var et = estado.etapas[estado.passo];
     var total = estado.etapas.length + 1;
     $("etapa-rotulo").textContent = "Etapa " + (estado.passo + 2) + " de " + total;
-    $("dim-nome").textContent = et.dim.nome;
-    $("dim-sub").textContent = et.dim.sub;
+    $("dim-nome").textContent = et.etapa.nome;
+    $("dim-sub").textContent = et.etapa.sub;
     $("barra-perguntas").style.width = ((estado.passo + 2) / total * 100) + "%";
     var lista = $("lista-perguntas");
     lista.textContent = "";
     // Numeração contínua ao longo do questionário
     var antes = 0;
     for (var k = 0; k < estado.passo; k++) antes += estado.etapas[k].perguntas.length;
+    var grupoDe = {};
+    et.grupos.forEach(function (g) { grupoDe[g.perguntas[0].id] = g.dim; });
     et.perguntas.forEach(function (q, idx) {
+      if (grupoDe[q.id]) lista.appendChild(el("h3", "grupo-dim", grupoDe[q.id].nome));
       var fs = el("fieldset", "pergunta");
       fs.id = "q-" + q.id.replace(".", "-");
       fs.dataset.num = antes + idx + 1;
