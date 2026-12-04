@@ -372,6 +372,17 @@
     });
     if (!res.prioridades.length) ol.appendChild(el("li", null, "Nenhuma prática abaixo do esperado para o momento da empresa, conforme declarado."));
 
+    var aj = $("res-ajuda");
+    aj.textContent = "";
+    (res.ajuda || []).forEach(function (a) {
+      var c = el("div", "ajuda-cartao");
+      c.appendChild(el("h3", null, a.nome));
+      c.appendChild(el("p", null, a.descricao));
+      c.appendChild(el("p", "ajuda-ligado", "Ligado a: " + a.praticas.join(" · ")));
+      aj.appendChild(c);
+    });
+    $("bloco-ajuda").classList.toggle("oculto", !(res.ajuda && res.ajuda.length));
+
     var prox = $("res-proximo");
     prox.textContent = "";
     res.proximo_estagio.forEach(function (t) { prox.appendChild(el("li", null, t)); });

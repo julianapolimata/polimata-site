@@ -174,3 +174,10 @@ input.travado { background: var(--cream); color: var(--cinza); cursor: not-allow
 .dim-valor { font-weight: 600; color: var(--copper-deep); font-variant-numeric: tabular-nums; }
 .dim-item p { margin: 2px 0 0; font-size: 0.88rem; color: var(--cinza); }
 .dim-separada { border-top: 1px dashed var(--linha); margin-top: 6px; }
+
+.ajuda-lista { display: grid; gap: 12px; margin-bottom: 24px; }
+@media (min-width: 720px) { .ajuda-lista { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); } }
+.ajuda-cartao { background: #fff; border: 1px solid var(--linha); border-left: 4px solid var(--copper); border-radius: 8px; padding: 16px; }
+.ajuda-cartao h3 { margin: 0 0 6px; font-size: 1.02rem; }
+.ajuda-cartao p { margin: 0 0 8px; font-size: 0.92rem; }
+.ajuda-ligado { color: var(--cinza); font-size: 0.82rem !important; margin: 0 !important; }
