@@ -277,7 +277,7 @@
       else { estado.respostas[q.id] = v; }
     });
     if (faltam.length) {
-      erro("erro-dim", faltam.length === 1 ? "Responda à pergunta " + faltam[0] + "." : "Responda às perguntas " + faltam.slice(0, -1).join(", ") + " e " + faltam[faltam.length - 1] + ".");
+      erro("erro-dim", faltam.length === 1 ? "Falta responder à pergunta " + faltam[0] + "." : "Falta responder às perguntas " + faltam.slice(0, -1).join(", ") + " e " + faltam[faltam.length - 1] + ".");
       primeira.scrollIntoView({ behavior: "smooth", block: "center" });
       return;
     }
