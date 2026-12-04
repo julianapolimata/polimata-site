@@ -101,6 +101,20 @@ window.DIAG = {
         "Há metas acompanhadas e avaliação anual de desempenho.",
         "Metas, avaliação e remuneração variável estão conectadas ao plano estratégico." ] },
     ]},
+    { id: "D8", nome: "Processos e Controles Internos", sub: "Processos documentados e controles nas áreas críticas", perguntas: [
+      { id: "D8.1", t: "Processos documentados", o: [
+        "Os processos não estão descritos; cada um faz do seu jeito.",
+        "Os processos são conhecidos, mas só \u201cna cabeça\u201d de quem executa.",
+        "Alguns processos estão descritos, mas desatualizados ou incompletos.",
+        "Os processos principais estão descritos e são seguidos.",
+        "Os processos são revisados periodicamente, e as mudanças são comunicadas e treinadas." ] },
+      { id: "D8.2", t: "Controles nas áreas críticas", ajuda: "Compras, pagamentos, folha, estoques, fiscal.", o: [
+        "Não há controles definidos; confia-se nas pessoas.",
+        "Há conferências pontuais, quando alguém lembra.",
+        "Há controles em algumas áreas, mas sem registro de que foram feitos.",
+        "As áreas críticas têm controles com responsável, frequência e evidência.",
+        "Os controles estão ligados aos riscos de cada processo (matriz de riscos e controles) e são revistos quando o processo muda." ] },
+    ]},
     { id: "D4", nome: "Riscos e Controles", sub: "Riscos, controles, números e dados", perguntas: [
       { id: "D4.1", t: "Gestão de riscos", o: [
         "Os riscos nunca foram discutidos de forma estruturada.",
