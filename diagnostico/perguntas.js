@@ -4,9 +4,9 @@
 window.DIAG = {
   perfil: [
     { id: "propriedade", t: "Como é composto o quadro societário?", opcoes: [
-      { v: "A1", t: "Sócio único." },
-      { v: "A2", t: "Sócio ou família controladora, com sócios minoritários." },
-      { v: "A3", t: "Controle compartilhado entre dois ou mais sócios." },
+      { v: "A1", t: "Um único sócio." },
+      { v: "A2", t: "Um sócio ou uma família tem a maior parte das quotas, e há outros sócios com participação menor." },
+      { v: "A3", t: "Dois ou mais sócios com participações equivalentes, sem um sócio majoritário." },
     ]},
     { id: "fase", t: "Como é a gestão do negócio?", opcoes: [
       { v: "B1", t: "Centralizada: os sócios conduzem a gestão diretamente, e a maioria das áreas não tem gestor próprio." },
