@@ -34,7 +34,7 @@ window.DIAG = {
         "Há plano com metas, responsáveis e orçamento.",
         "O plano é acompanhado com indicadores e revisado quando o cenário muda." ] },
       { id: "D0.3", t: "Relatórios gerenciais e indicadores", o: [
-        "As decisões se baseiam no saldo bancário e na intuição.",
+        "As decisões se baseiam no saldo bancário e na percepção dos sócios.",
         "Os relatórios são elaborados esporadicamente, sob demanda.",
         "Há DRE mensal, mas é entregue com atraso ou não é discutida.",
         "DRE gerencial, fluxo de caixa e indicadores são produzidos mensalmente, no prazo.",
