@@ -111,7 +111,7 @@
       tr.appendChild(el("td", null, data(r.criado_em)));
       tr.appendChild(el("td", null, r.empresa));
       tr.appendChild(el("td", null, r.nome));
-      tr.appendChild(el("td", null, r.nivel + " (" + r.pct + ")"));
+      tr.appendChild(el("td", null, r.nivel + " (" + r.pct + "%)"));
       tr.appendChild(el("td", null, r.alertas ? "⚠ " + r.alertas : "—"));
       tr.appendChild(el("td", null, STATUS[r.status] || r.status));
       tr.addEventListener("click", function () { abrir(r.id); });
@@ -211,7 +211,7 @@
     c.appendChild(cx);
 
     // Resultado
-    c.appendChild(el("h2", null, "Resultado: " + ri.nivel + " · índice " + ri.geral_pct));
+    c.appendChild(el("h2", null, "Resultado: " + ri.nivel + " · aderência " + ri.geral_pct + "%"));
     if (ri.prioridades && ri.prioridades.length) c.appendChild(el("p", null, "Prioridades mostradas ao cliente: " + ri.prioridades.join(", ")));
     var barras = el("div", "barras");
     ri.dimensoes.forEach(function (d) {

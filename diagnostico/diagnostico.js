@@ -336,7 +336,7 @@
 
   function mostrarResultado(res) {
     $("res-empresa").textContent = estado.perfil.empresa;
-    $("res-indice").textContent = res.indice;
+    $("res-indice").textContent = res.indice + "%";
     $("res-nome").textContent = res.estagio.nome;
     $("res-descricao").textContent = res.estagio.leitura;
     document.querySelectorAll(".regua-passo").forEach(function (p) {
