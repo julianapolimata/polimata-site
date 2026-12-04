@@ -411,11 +411,6 @@
     });
     $("bloco-ajuda").classList.toggle("oculto", !(res.ajuda && res.ajuda.length));
 
-    var prox = $("res-proximo");
-    prox.textContent = "";
-    res.proximo_estagio.forEach(function (t) { prox.appendChild(el("li", null, t)); });
-    $("bloco-proximo").classList.toggle("oculto", !res.proximo_estagio.length);
-
     var cargos = { socio: "sócio(a)", diretor: "diretor(a)", gestor: "gestor(a)" };
     var quem = estado.perfil.nome.trim().split(/\s+/)[0];
     var papel = cargos[estado.perfil.cargo] ? ", " + cargos[estado.perfil.cargo] + " da " : ", da ";
