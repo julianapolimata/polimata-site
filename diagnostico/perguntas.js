@@ -25,11 +25,11 @@ window.DIAG = {
         "Nunca foram definidos.",
         "São conhecidos pelos sócios, mas não estão formalizados.",
         "Estão formalizados, mas têm pouca presença no dia a dia.",
-        "Estão escritos e são comunicados à equipe.",
-        "Já serviram de critério em decisões reais nos últimos 12 meses." ] },
+        "Estão formalizados e são comunicados à equipe.",
+        "Orientaram decisões relevantes nos últimos 12 meses." ] },
       { id: "D0.2", t: "Planejamento estratégico", o: [
         "Não há metas definidas; a empresa reage ao mercado.",
-        "As metas existem, mas só os sócios as conhecem.",
+        "Há metas, mas são conhecidas apenas pelos sócios.",
         "Há metas anuais, concentradas no faturamento.",
         "Há plano com metas, responsáveis e orçamento.",
         "O plano é acompanhado com indicadores e revisado quando o cenário muda." ] },
@@ -50,27 +50,27 @@ window.DIAG = {
       { id: "D1.2", t: "Acordo de sócios", nota: "Prática esperada para empresas com mais de um sócio.", o: [
         "Não existe.",
         "As regras foram combinadas verbalmente.",
-        "Está em elaboração ou cobre só parte dos temas.",
+        "Está em elaboração ou abrange apenas parte dos temas.",
         "Está assinado e trata de entrada, saída, sucessão e conflitos.",
         "Está assinado, é conhecido por todos os sócios e é revisado periodicamente." ] },
       { id: "D1.3", t: "Patrimônio dos sócios × patrimônio da empresa", o: [
         "As contas pessoais e as da empresa se misturam.",
         "As contas são separadas, mas a empresa paga despesas pessoais com frequência.",
-        "Há separação, mas as retiradas não seguem regra.",
+        "Há separação, mas as retiradas dos sócios não seguem critérios definidos.",
         "Há pró-labore definido e distribuição de lucros formalizada.",
-        "Há política de remuneração e distribuição aprovada pelos sócios e respeitada mesmo em anos difíceis." ] },
+        "Há política de remuneração e distribuição aprovada pelos sócios e cumprida mesmo em períodos de resultado menor." ] },
     ]},
     { id: "D2", nome: "Instâncias de Decisão", sub: "Onde e como as decisões estratégicas são tomadas, registradas e acompanhadas.", perguntas: [
       { id: "D2.1", t: "Onde as decisões estratégicas são tomadas", o: [
-        "Um sócio decide sozinho, no dia a dia.",
+        "As decisões são tomadas por um único sócio, no dia a dia.",
         "Os sócios discutem informalmente, à medida que os temas surgem.",
         "Há reuniões periódicas, mas sem pauta nem ata.",
         "Há reuniões periódicas com pauta, ata e acompanhamento das decisões.",
         "Há calendário anual, material enviado com antecedência e acompanhamento formal das pendências." ] },
       { id: "D2.2", t: "Conselho consultivo ou de administração", nota: "Prática esperada quando a gestão é compartilhada ou profissionalizada.", o: [
         "Não há conselho nem apoio externo.",
-        "Os sócios ouvem mentores ou pessoas de confiança, informalmente.",
-        "Existe um conselho, formado só por sócios ou familiares.",
+        "Os sócios consultam mentores ou pessoas de confiança, de forma informal.",
+        "Existe um conselho, formado apenas por sócios ou familiares.",
         "Há conselho consultivo com ao menos um membro externo e reuniões regulares.",
         "O conselho tem membro independente, regimento e avaliação periódica." ] },
       { id: "D2.3", t: "Avaliação da gestão", nota: "Prática esperada quando a gestão é compartilhada ou profissionalizada.", o: [
@@ -78,27 +78,27 @@ window.DIAG = {
         "A avaliação ocorre apenas quando surgem problemas.",
         "Os resultados são revistos, mas sem critérios definidos.",
         "Sócios ou conselho avaliam a diretoria anualmente, com base em metas.",
-        "A diretoria e o próprio fórum de decisão são avaliados, e o resultado gera plano de desenvolvimento." ] },
+        "A diretoria e o conselho (ou a reunião de sócios) são avaliados, e o resultado gera plano de desenvolvimento." ] },
     ]},
     { id: "D3", nome: "Diretoria e Gestão", sub: "Papéis, alçadas de aprovação e metas de quem conduz a empresa.", perguntas: [
       { id: "D3.1", t: "Papéis e responsabilidades", o: [
         "As funções não são claras; as pessoas executam atividades diversas.",
         "As funções são conhecidas, mas não estão formalmente descritas.",
-        "Há organograma, mas ele não reflete a prática.",
-        "Organograma e responsabilidades estão definidos e atualizados.",
-        "Cada área tem responsável, atribuições escritas e indicadores próprios." ] },
+        "Há organograma, mas ele não corresponde à estrutura atual.",
+        "O organograma e as responsabilidades estão formalizados e atualizados.",
+        "Cada área tem responsável, atribuições formalizadas e indicadores próprios." ] },
       { id: "D3.2", t: "Alçadas de aprovação", ajuda: "Quem pode aprovar compras, pagamentos, contratações e descontos, e até que valor.", o: [
         "Não há regra: cada pessoa compra, contrata ou paga conforme a necessidade.",
-        "Tudo passa pelos sócios, o que gera gargalos.",
-        "Há limites combinados, mas não escritos.",
-        "Há matriz de alçadas escrita, por tipo de operação e valor.",
+        "Todas as aprovações dependem dos sócios, o que torna a operação morosa.",
+        "Há limites acordados verbalmente, sem formalização.",
+        "Há matriz de alçadas formalizada, por tipo de operação e valor.",
         "A matriz está parametrizada no sistema e é revisada periodicamente." ] },
       { id: "D3.3", t: "Metas e desempenho dos gestores", o: [
         "Os gestores não têm metas definidas.",
         "As metas são informais e mudam com frequência.",
         "Há metas, mas sem acompanhamento sistemático.",
         "Há metas acompanhadas e avaliação anual de desempenho.",
-        "Metas, avaliação e remuneração variável estão conectadas ao plano estratégico." ] },
+        "Metas, avaliação e remuneração variável estão vinculadas ao plano estratégico." ] },
     ]},
     { id: "D8", nome: "Processos e Controles Internos", sub: "Como as atividades são feitas e conferidas para evitar erros, perdas e desvios.", perguntas: [
       { id: "D8.1", t: "Processos documentados", o: [
@@ -106,8 +106,8 @@ window.DIAG = {
         "Os processos são conhecidos apenas por quem os executa.",
         "Alguns processos estão descritos, mas desatualizados ou incompletos.",
         "Os processos principais estão descritos e são seguidos.",
-        "Os processos são revisados periodicamente, e as mudanças são comunicadas e treinadas." ] },
-      { id: "D8.2", t: "Controles nas áreas críticas", ajuda: "Compras, pagamentos, folha, estoques, fiscal.", o: [
+        "Os processos são revisados periodicamente, e as mudanças são comunicadas às equipes, com treinamento." ] },
+      { id: "D8.2", t: "Controles nas áreas críticas", ajuda: "Compras, pagamentos, folha de pagamento, estoques e obrigações fiscais.", o: [
         "Não há controles definidos; a empresa depende da confiança nas pessoas.",
         "Há conferências pontuais, sem periodicidade definida.",
         "Há controles em algumas áreas, mas sem registro de execução.",
@@ -122,7 +122,7 @@ window.DIAG = {
       { id: "D4.4", t: "Tecnologia e dados pessoais", o: [
         "As informações ficam em planilhas e e-mails, sem cópia de segurança.",
         "Há sistema de gestão, mas os acessos são compartilhados e não existe rotina de cópia de segurança.",
-        "Há sistema, cópia de segurança e acessos individuais, mas ninguém revisa quem acessa o quê.",
+        "Há sistema, cópia de segurança e acessos individuais, mas os acessos não são revisados periodicamente.",
         "Os acessos seguem a função de cada pessoa, a cópia de segurança é testada e a empresa sabe quais dados pessoais trata (LGPD).",
         "Acessos e cópias de segurança são revisados periodicamente e há um responsável por privacidade e segurança da informação." ] },
     ]},
@@ -130,7 +130,7 @@ window.DIAG = {
       { id: "D4.1", t: "Gestão de riscos", o: [
         "Os riscos nunca foram discutidos de forma estruturada.",
         "Os sócios conhecem os riscos, mas nada está registrado.",
-        "Os principais riscos foram listados uma vez.",
+        "Os principais riscos foram mapeados uma única vez, sem atualização.",
         "Há mapa de riscos com responsáveis e planos de resposta.",
         "O mapa é revisado periodicamente e reportado aos sócios ou ao conselho." ] },
       { id: "D5.1", t: "Código de conduta", o: [
@@ -146,14 +146,14 @@ window.DIAG = {
         "Há canal com sigilo e anonimato, e os relatos são registrados.",
         "Os relatos são apurados no prazo, por quem não tem conflito, e os resultados são reportados aos sócios." ] },
       { id: "D5.3", t: "Conflitos de interesse", ajuda: "Negócios com empresas de sócios ou parentes, contratação de familiares, fornecedores ligados a gestores.", o: [
-        "Acontecem sem nenhuma regra.",
+        "Ocorrem sem qualquer regra.",
         "Acontecem e são conhecidos, mas o tema não é discutido.",
-        "São tratados caso a caso, sem regra escrita.",
-        "Há regra escrita para transações com partes relacionadas.",
+        "São tratados caso a caso, sem política formalizada.",
+        "Há política formalizada para transações com partes relacionadas.",
         "As transações são aprovadas por quem não tem conflito e ficam registradas." ] },
       { id: "D5.4", t: "Gestão de fornecedores", ajuda: "Como os fornecedores e prestadores de serviço são escolhidos e acompanhados.", o: [
-        "São escolhidos por indicação ou preço, sem nenhuma verificação.",
-        "Há cotação de preços, mas não se verifica quem é o fornecedor.",
+        "São escolhidos por indicação ou preço, sem verificação prévia.",
+        "Há cotação de preços, mas não há verificação sobre o fornecedor.",
         "Os principais fornecedores passam por checagem cadastral (CNPJ, situação fiscal), sem rotina definida.",
         "Há critérios de seleção e verificação de idoneidade, e os contratos têm cláusulas de conduta e anticorrupção.",
         "Os fornecedores críticos são reavaliados periodicamente (entrega, riscos e conformidade), e o resultado orienta renovações." ] },
@@ -161,7 +161,7 @@ window.DIAG = {
     { id: "D7", nome: "Finanças e Caixa", sub: "Confiabilidade dos números, visibilidade do caixa, destino dos recursos, margem e orçamento.", perguntas: [
       { id: "D4.3", t: "Confiabilidade dos números", o: [
         "A contabilidade atende basicamente às obrigações fiscais.",
-        "A contabilidade é feita, mas os sócios não confiam totalmente nos números.",
+        "A contabilidade está em dia, mas os sócios não confiam plenamente nos números.",
         "Os balancetes são conciliados e revisados todo mês com a contabilidade.",
         "Há revisão independente periódica das demonstrações.",
         "Há auditoria independente anual e monitoramento interno dos controles." ] },
@@ -194,14 +194,14 @@ window.DIAG = {
         "As dívidas são conhecidas, mas não há orçamento.",
         "Há orçamento anual, mas ele não é comparado com o realizado.",
         "O orçamento é comparado todo mês com o realizado, e as dívidas estão consolidadas com juros e vencimentos.",
-        "Desvios do orçamento geram ação, e a estrutura de dívidas é revista periodicamente com os sócios." ] },
+        "Desvios do orçamento geram planos de ação, e a estrutura de dívidas é revista periodicamente com os sócios." ] },
     ]},
     { id: "D6", nome: "Família Empresária", sub: "Regras para familiares na empresa, sucessão e acordos da família.", familiar: true, perguntas: [
       { id: "D6.1", t: "Familiares trabalhando na empresa", o: [
-        "Qualquer familiar pode entrar, em qualquer função.",
+        "Familiares podem ingressar em qualquer função, sem critérios definidos.",
         "Há um entendimento informal sobre o ingresso de familiares.",
         "Há critérios, mas são aplicados com exceções.",
-        "Há regras escritas de entrada, qualificação e remuneração de familiares.",
+        "Há regras formalizadas de ingresso, qualificação e remuneração de familiares.",
         "As regras são aplicadas sem exceção e os familiares são avaliados como os demais." ] },
       { id: "D6.2", t: "Sucessão", o: [
         "O assunto nunca foi tratado.",
