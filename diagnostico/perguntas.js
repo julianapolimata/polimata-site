@@ -4,8 +4,8 @@
 window.DIAG = {
   perfil: [
     { id: "propriedade", t: "Como é composto o quadro societário?", opcoes: [
-      { v: "A1", t: "Sócio único ou casal." },
-      { v: "A2", t: "Controle de um sócio ou de uma família, com participação de minoritários." },
+      { v: "A1", t: "Sócio único." },
+      { v: "A2", t: "Sócio ou família controladora, com sócios minoritários." },
       { v: "A3", t: "Controle compartilhado entre dois ou mais sócios." },
     ]},
     { id: "fase", t: "Como é a gestão do negócio?", opcoes: [
