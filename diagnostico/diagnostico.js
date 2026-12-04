@@ -131,7 +131,7 @@
   var cidades = null;
   function carregarCidades() {
     if (cidades) return;
-    fetch("municipios.json").then(function (r) { return r.json(); }).then(function (j) {
+    fetch("/diagnostico/municipios.json").then(function (r) { return r.json(); }).then(function (j) {
       cidades = j;
       Object.keys(j).sort().forEach(function (uf) { var o = el("option", null, uf); o.value = uf; fp.uf.appendChild(o); });
     });
