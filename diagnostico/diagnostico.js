@@ -305,6 +305,35 @@
     });
   });
 
+  // Gráfico radar desenhado em SVG (sem bibliotecas externas)
+  function desenharRadar(alvo, dims) {
+    var NS = "http://www.w3.org/2000/svg", L = 360, cx = L / 2, cy = L / 2, R = 118, n = dims.length;
+    function sv(tag, at) { var e = document.createElementNS(NS, tag); for (var k in at) e.setAttribute(k, at[k]); return e; }
+    function ponto(i, frac) { var a = -Math.PI / 2 + i * 2 * Math.PI / n; return [cx + Math.cos(a) * R * frac, cy + Math.sin(a) * R * frac]; }
+    var svg = sv("svg", { viewBox: "-50 -6 " + (L + 100) + " " + (L + 12), width: "100%" });
+    [0.25, 0.5, 0.75, 1].forEach(function (f) {
+      var pts = dims.map(function (d, i) { return ponto(i, f).join(","); }).join(" ");
+      svg.appendChild(sv("polygon", { points: pts, fill: "none", stroke: "#E3DDD4", "stroke-width": f === 1 ? 1.5 : 1 }));
+    });
+    dims.forEach(function (d, i) { var p = ponto(i, 1); svg.appendChild(sv("line", { x1: cx, y1: cy, x2: p[0], y2: p[1], stroke: "#E3DDD4" })); });
+    var area = dims.map(function (d, i) { return ponto(i, Math.max(d.indice, 2) / 100).join(","); }).join(" ");
+    svg.appendChild(sv("polygon", { points: area, fill: "rgba(21,54,90,0.18)", stroke: "#15365A", "stroke-width": 2, "stroke-linejoin": "round" }));
+    dims.forEach(function (d, i) {
+      var p = ponto(i, Math.max(d.indice, 2) / 100);
+      svg.appendChild(sv("circle", { cx: p[0], cy: p[1], r: 3.5, fill: "#C8895C" }));
+      var q = ponto(i, 1.22), anc = Math.abs(q[0] - cx) < 8 ? "middle" : (q[0] > cx ? "start" : "end");
+      var t = sv("text", { x: q[0], y: q[1], "text-anchor": anc, "font-size": 11, fill: "#0A2540", "font-family": "Montserrat, sans-serif" });
+      // quebra o nome em até duas linhas
+      var palavras = d.nome.split(" "), l1 = "", l2 = "";
+      palavras.forEach(function (w) { if ((l1 + " " + w).trim().length <= 14 && !l2) l1 = (l1 + " " + w).trim(); else l2 = (l2 + " " + w).trim(); });
+      var y0 = l2 ? -6 : 0;
+      [l1, l2].forEach(function (linha, j) { if (!linha) return; var ts = sv("tspan", { x: q[0], dy: j === 0 ? y0 : 13 }); ts.textContent = linha; t.appendChild(ts); });
+      var tv = sv("tspan", { x: q[0], dy: 13, "font-weight": 600, fill: "#A66F44" }); tv.textContent = d.indice; t.appendChild(tv);
+      svg.appendChild(t);
+    });
+    alvo.textContent = ""; alvo.appendChild(svg);
+  }
+
   function mostrarResultado(res) {
     $("res-empresa").textContent = estado.perfil.empresa;
     $("res-indice").textContent = res.indice;
@@ -315,11 +344,13 @@
     });
     $("res-opacidade").classList.toggle("oculto", !res.opacidade);
 
+    desenharRadar($("res-radar"), res.dimensoes.filter(function (d) { return !d.separada; }));
     var barras = $("res-dimensoes");
     barras.textContent = "";
     var temFamilia = false;
     res.dimensoes.forEach(function (d) {
-      if (d.separada) temFamilia = true;
+      if (!d.separada) return; // as demais já estão no radar
+      temFamilia = true;
       var linha = el("div", "barra-linha" + (d.separada ? " barra-separada" : ""));
       linha.appendChild(el("span", "barra-nome", d.nome));
       var trilho = el("div", "barra-trilho");
