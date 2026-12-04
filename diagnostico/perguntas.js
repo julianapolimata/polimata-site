@@ -83,7 +83,7 @@ window.DIAG = {
     ]},
     { id: "D3", nome: "Diretoria e Gestão", sub: "Papéis, limites de aprovação e metas de quem conduz a empresa.", perguntas: [
       { id: "D3.1", t: "Papéis e responsabilidades", o: [
-        "As funções não são claras; as pessoas acumulam atividades diversas.",
+        "As funções não são claras; as pessoas executam atividades diversas.",
         "As funções são conhecidas, mas não estão escritas.",
         "Há organograma, mas ele não reflete a prática.",
         "Organograma e responsabilidades estão definidos e atualizados.",
@@ -142,7 +142,7 @@ window.DIAG = {
         "É reforçado com treinamentos e aplicado igualmente a todos, inclusive aos sócios." ] },
       { id: "D5.2", t: "Canal de denúncias", o: [
         "Não há canal; os problemas chegam por meios informais, quando chegam.",
-        "A orientação é procurar diretamente os sócios.",
+        "Os sócios são acessíveis e se colocam à disposição.",
         "Existe um e-mail ou caixa de sugestões, sem garantia de sigilo.",
         "Há canal com sigilo e anonimato, e os relatos são registrados.",
         "Os relatos são apurados no prazo, por quem não tem conflito, e os resultados chegam aos sócios." ] },
@@ -180,7 +180,7 @@ window.DIAG = {
         "O destino dos recursos é comparado com o orçado e orienta decisões de corte, investimento e distribuição aos sócios." ] },
       { id: "D7.2", t: "Recebimentos e inadimplência", o: [
         "Não há controle claro dos clientes inadimplentes.",
-        "A cobrança ocorre apenas quando o caixa fica pressionado.",
+        "A cobrança ocorre apenas quando o caixa fica apertado.",
         "Os atrasos são controlados, mas sem rotina de cobrança.",
         "Há rotina de cobrança e acompanhamento semanal dos atrasos.",
         "Há política de crédito e cobrança, com prazo médio e inadimplência acompanhados por indicador." ] },
