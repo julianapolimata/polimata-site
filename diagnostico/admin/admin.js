@@ -16,10 +16,10 @@
     segmento: { industria: "Indústria", comercio: "Comércio", servicos: "Serviços", construcao: "Construção", agro: "Agronegócio", saude: "Saúde", tecnologia: "Tecnologia", outro: "Outro" },
     funcionarios: { ate9: "Até 9", "10a49": "10 a 49", "50a99": "50 a 99", "100a249": "100 a 249", "250a499": "250 a 499", "500mais": "500+" },
     cnpjs: { "1": "1", "2a3": "2 a 3", "4mais": "4 ou mais" },
-    propriedade: { A1: "A1 · Dono único", A2: "A2 · Controlador com minoritários", A3: "A3 · Controle dividido" },
+    propriedade: { A1: "A1 · Sócio único", A2: "A2 · Controlador com minoritários", A3: "A3 · Controle dividido" },
     fase: { B1: "B1 · Inicial", B2: "B2 · Expansão", B3: "B3 · Maturidade" },
     familia: { C0: "C0 · Não familiar", C1: "C1 · Fundadores", C2: "C2 · 2ª geração", C3: "C3 · 3ª geração ou ramos" },
-    faturamento: { ate4_8: "Até R$ 4,8 mi", "4_8a30": "R$ 4,8 a 30 mi", "30a100": "R$ 30 a 100 mi", "100a300": "R$ 100 a 300 mi", "300mais": "Acima de R$ 300 mi" },
+    faturamento: { ate360k: "Até R$ 360 mil (ME)", "360ka4_8": "R$ 360 mil a 4,8 mi (EPP)", "4_8a78": "R$ 4,8 a 78 mi (Presumido possível)", "78a300": "R$ 78 a 300 mi (Lucro Real)", "300mais": "Acima de R$ 300 mi (grande porte)" },
     motivacao: { crescimento: "Crescimento", organizacao: "Organizar a gestão", financeiro: "Desorganização financeira", sucessao: "Sucessão", socio_investidor: "Sócio/investidor", exigencia: "Exigência externa", outro: "Outro" },
   };
 
@@ -196,7 +196,14 @@
     [["Contato", p.nome + " · " + rot("cargo", p.cargo)], ["E-mail", p.email], ["WhatsApp", p.whatsapp || "—"],
      ["Cidade/UF", p.cidade_uf], ["Segmento", rot("segmento", p.segmento)], ["Colaboradores", rot("funcionarios", p.funcionarios)],
      ["CNPJs no grupo", rot("cnpjs", p.cnpjs)], ["Propriedade", rot("propriedade", p.propriedade)], ["Fase", rot("fase", p.fase)], ["Família", rot("familia", p.familia)],
-     ["Faturamento", rot("faturamento", p.faturamento)], ["ERP", p.erp || "—"],
+     ["Faturamento", rot("faturamento", p.faturamento)],
+     ["CNPJ", p.cnpj ? p.cnpj.replace(/^(\d{2})(\d{3})(\d{3})(\d{4})(\d{2})$/, "$1.$2.$3/$4-$5") : "—"],
+     ["Razão social", p.receita ? p.receita.razao_social || "—" : "Consulta à Receita indisponível no envio"],
+     ["Atividade (CNAE)", p.receita && p.receita.cnae ? p.receita.cnae + " · " + (p.receita.cnae_descricao || "") : "—"],
+     ["Situação cadastral", p.receita ? p.receita.situacao || "—" : "—"],
+     ["Abertura", p.receita && p.receita.abertura ? new Date(p.receita.abertura + "T12:00:00").toLocaleDateString("pt-BR") : "—"],
+     ["Porte (Receita)", p.receita ? p.receita.porte || "—" : "—"],
+     ["Sócios no cadastro", p.receita && p.receita.qtd_socios != null ? String(p.receita.qtd_socios) : "—"],
      ["Motivação", p.motivacao.map(function (m) { return rot("motivacao", m); }).join(", ") + (p.motivacao_outro ? " (" + p.motivacao_outro + ")" : "")],
      ["Recebido em", new Date(r.criado_em).toLocaleString("pt-BR")], ["Apagar após", data(r.apagar_apos) + " (se não virar cliente)"]
     ].forEach(function (x) { dl.appendChild(el("dt", null, x[0])); dl.appendChild(el("dd", null, x[1])); });

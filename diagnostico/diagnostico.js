@@ -91,11 +91,89 @@
   });
 
   $("btn-comecar").addEventListener("click", function () {
+    carregarCidades();
     $("barra-perfil").style.width = "8%";
     mostrar("tela-perfil");
   });
 
   var fp = $("form-perfil");
+
+  // ---------- CNPJ: dados públicos da Receita (consultados pelo servidor da Polímata)
+  var empresaDados = null; // { empresa, cidade_uf } vindos da Receita
+  function soDigitos(v) { return String(v || "").replace(/\D/g, ""); }
+  function cnpjOk(d) {
+    if (d.length !== 14 || /^(\d)\1{13}$/.test(d)) return false;
+    function dv(base) { var soma = 0, peso = base.length - 7; for (var i = 0; i < base.length; i++) { soma += Number(base[i]) * peso--; if (peso < 2) peso = 9; } var r = soma % 11; return r < 2 ? 0 : 11 - r; }
+    var d1 = dv(d.slice(0, 12)), d2 = dv(d.slice(0, 12) + d1);
+    return d.slice(12) === "" + d1 + d2;
+  }
+  function mascara(d) {
+    return d.replace(/^(\d{2})(\d)/, "$1.$2").replace(/^(\d{2})\.(\d{3})(\d)/, "$1.$2.$3")
+      .replace(/\.(\d{3})(\d)/, ".$1/$2").replace(/(\d{4})(\d)/, "$1-$2");
+  }
+  // A Receita devolve a cidade em maiúsculas: "SAO JOSE DOS CAMPOS" -> "Sao Jose dos Campos"
+  function titulo(t) {
+    return String(t).toLowerCase().replace(/(^|\s)(\S)/g, function (m, e, l) { return e + l.toUpperCase(); })
+      .replace(/\s(De|Da|Do|Das|Dos|E)(?=\s)/g, function (m) { return m.toLowerCase(); });
+  }
+  // A Receita grava a cidade sem acento; recupera a grafia oficial pela lista do IBGE
+  function semAcento(t) { return String(t).normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^A-Za-z0-9]/g, "").toUpperCase(); }
+  function nomeOficial(municipio, uf) {
+    var lista = cidades && cidades[uf] || [];
+    for (var i = 0; i < lista.length; i++) if (semAcento(lista[i]) === semAcento(municipio)) return lista[i];
+    return titulo(municipio);
+  }
+  function statusCnpj(msg, ehErro) { var e = $("cnpj-status"); e.textContent = msg; e.classList.toggle("erro-cnpj", !!ehErro); }
+  function modoManual(ativo) {
+    fp.querySelectorAll(".manual").forEach(function (l) { l.classList.toggle("oculto", !ativo); });
+    if (ativo) carregarCidades();
+  }
+  var cidades = null;
+  function carregarCidades() {
+    if (cidades) return;
+    fetch("municipios.json").then(function (r) { return r.json(); }).then(function (j) {
+      cidades = j;
+      Object.keys(j).sort().forEach(function (uf) { var o = el("option", null, uf); o.value = uf; fp.uf.appendChild(o); });
+    });
+  }
+  fp.uf.addEventListener("change", function () {
+    var sel = fp.cidade; sel.textContent = "";
+    var o0 = el("option", null, fp.uf.value ? "Selecione" : "Selecione o estado primeiro"); o0.value = ""; sel.appendChild(o0);
+    (cidades && cidades[fp.uf.value] || []).forEach(function (n) { var o = el("option", null, n); o.value = n; sel.appendChild(o); });
+    sel.disabled = !fp.uf.value;
+  });
+  var ultimoCnpj = "";
+  fp.cnpj.addEventListener("input", function () {
+    var d = soDigitos(fp.cnpj.value).slice(0, 14);
+    fp.cnpj.value = mascara(d);
+    if (d === ultimoCnpj) return;
+    empresaDados = null; $("dados-receita").classList.add("oculto");
+    if (d.length < 14) { ultimoCnpj = ""; modoManual(false); statusCnpj("Se a empresa faz parte de um grupo, informe o CNPJ da principal."); return; }
+    ultimoCnpj = d;
+    if (!cnpjOk(d)) { modoManual(false); statusCnpj("CNPJ inválido. Confira os números.", true); return; }
+    statusCnpj("Consultando dados públicos do CNPJ…");
+    chamar({ acao: "cnpj", cnpj: d }).then(function (r) {
+      if (d !== ultimoCnpj) return;
+      if (r.ok && r.receita) {
+        var nome = r.receita.nome_fantasia || r.receita.razao_social || "";
+        var cid = r.receita.municipio && r.receita.uf ? nomeOficial(r.receita.municipio, r.receita.uf) + "/" + r.receita.uf : "";
+        if (nome && cid) {
+          empresaDados = { empresa: nome, cidade_uf: cid };
+          var box = $("dados-receita"); box.textContent = "";
+          box.appendChild(el("strong", null, r.receita.razao_social || nome));
+          if (r.receita.nome_fantasia && r.receita.nome_fantasia !== r.receita.razao_social) box.appendChild(el("span", null, r.receita.nome_fantasia + " · "));
+          box.appendChild(el("span", null, cid + (r.receita.situacao ? " · Situação: " + r.receita.situacao : "")));
+          box.classList.remove("oculto");
+          modoManual(false);
+          statusCnpj("Dados públicos da Receita Federal.");
+          return;
+        }
+      }
+      if (r.erro === "convite_invalido") { mostrar("tela-convite"); return; }
+      modoManual(true);
+      statusCnpj("Não conseguimos consultar o CNPJ agora. Preencha a empresa e a cidade abaixo.");
+    }).catch(function () { modoManual(true); statusCnpj("Não conseguimos consultar o CNPJ agora. Preencha a empresa e a cidade abaixo."); });
+  });
   fp.querySelector('input[value="outro"]').addEventListener("change", function (e) {
     fp.motivacao_outro.classList.toggle("oculto", !e.target.checked);
   });
@@ -104,9 +182,17 @@
 
   fp.addEventListener("submit", function (e) {
     e.preventDefault();
-    var obrig = ["nome", "cargo", "email", "empresa", "cidade_uf", "segmento", "funcionarios", "cnpjs"];
+    var obrig = ["nome", "cargo", "email", "segmento", "funcionarios", "cnpjs"];
     for (var i = 0; i < obrig.length; i++) {
       if (!fp[obrig[i]].value.trim()) { erro("erro-perfil", "Preencha os campos marcados com *."); fp[obrig[i]].focus(); return; }
+    }
+    var cnpj = soDigitos(fp.cnpj.value);
+    if (!cnpjOk(cnpj)) { erro("erro-perfil", "Informe um CNPJ válido."); fp.cnpj.focus(); return; }
+    var empresa = empresaDados ? empresaDados.empresa : fp.empresa.value.trim();
+    var cidadeUf = empresaDados ? empresaDados.cidade_uf : (fp.cidade.value && fp.uf.value ? fp.cidade.value + "/" + fp.uf.value : "");
+    if (!empresaDados && (!empresa || !cidadeUf)) {
+      if (fp.querySelector(".manual.oculto")) { erro("erro-perfil", "Aguarde a consulta do CNPJ terminar."); return; }
+      erro("erro-perfil", "Preencha a empresa, o estado e a cidade."); return;
     }
     if (!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(fp.email.value.trim())) { erro("erro-perfil", "Confira o e-mail."); fp.email.focus(); return; }
     var zap = fp.whatsapp.value.replace(/\D/g, "");
@@ -118,13 +204,12 @@
     erro("erro-perfil", "");
 
     estado.perfil = {
-      nome: fp.nome.value, cargo: fp.cargo.value, email: fp.email.value, empresa: fp.empresa.value,
-      cidade_uf: fp.cidade_uf.value, segmento: fp.segmento.value, funcionarios: fp.funcionarios.value,
+      nome: fp.nome.value, cargo: fp.cargo.value, email: fp.email.value, empresa: empresa, cnpj: cnpj,
+      cidade_uf: cidadeUf, segmento: fp.segmento.value, funcionarios: fp.funcionarios.value,
       cnpjs: fp.cnpjs.value, propriedade: prop, fase: fase, familia: fam, motivacao: motivos,
     };
     if (zap) estado.perfil.whatsapp = zap;
     if (fp.faturamento.value) estado.perfil.faturamento = fp.faturamento.value;
-    if (fp.erp.value.trim()) estado.perfil.erp = fp.erp.value;
     if (motivos.indexOf("outro") >= 0 && fp.motivacao_outro.value.trim()) estado.perfil.motivacao_outro = fp.motivacao_outro.value;
 
     estado.etapas = montarEtapas(estado.perfil);

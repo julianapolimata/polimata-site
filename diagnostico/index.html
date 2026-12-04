@@ -43,7 +43,7 @@
         <li>Quando não souber, marque "Não sei": isso também diz muito sobre a governança.</li>
         <li>Ao final, você vê o estágio de governança da empresa e as práticas prioritárias.</li>
       </ul>
-      <p class="discreto">Baseado nas práticas recomendadas pelo IBGC para empresas de capital fechado, adaptadas pela Polímata ao porte e ao momento de cada empresa. É uma autoavaliação, não uma auditoria.</p>
+      <p class="discreto">Baseado nas práticas recomendadas pelo IBGC para empresas de capital fechado, adaptadas pela Polímata ao porte e ao momento de cada empresa. Um ponto de partida, não um laudo: o resultado se baseia apenas nas suas respostas e serve para orientar a conversa sobre governança, não para atestar a situação da empresa.</p>
       <button class="btn btn-primario" id="btn-comecar" type="button">Começar</button>
     </section>
 
@@ -66,8 +66,11 @@
           </label>
           <label>E-mail *<input name="email" type="email" required maxlength="200" autocomplete="email" /><span class="opcional oculto" id="nota-email">Este convite é exclusivo deste e-mail.</span></label>
           <label>WhatsApp <span class="opcional">(opcional)</span><input name="whatsapp" inputmode="tel" maxlength="20" autocomplete="tel" /></label>
-          <label>Empresa *<input name="empresa" required maxlength="160" autocomplete="organization" /></label>
-          <label>Cidade / UF *<input name="cidade_uf" required maxlength="100" placeholder="Ex.: Campinas/SP" /></label>
+          <label class="largo">CNPJ da empresa *<input name="cnpj" inputmode="numeric" maxlength="18" required placeholder="00.000.000/0000-00" autocomplete="off" /><span class="opcional" id="cnpj-status">Se a empresa faz parte de um grupo, informe o CNPJ da principal.</span></label>
+          <div class="largo caixa-receita oculto" id="dados-receita"></div>
+          <label class="manual oculto">Empresa *<input name="empresa" maxlength="160" autocomplete="organization" /></label>
+          <label class="manual oculto">Estado *<select name="uf"><option value="">Selecione</option></select></label>
+          <label class="manual oculto largo">Cidade *<select name="cidade" disabled><option value="">Selecione o estado primeiro</option></select></label>
           <label>Segmento *
             <select name="segmento" required>
               <option value="">Selecione</option>
@@ -103,14 +106,13 @@
           <label>Faturamento anual <span class="opcional">(opcional)</span>
             <select name="faturamento">
               <option value="">Prefiro não informar</option>
-              <option value="ate4_8">Até R$ 4,8 milhões</option>
-              <option value="4_8a30">De R$ 4,8 a 30 milhões</option>
-              <option value="30a100">De R$ 30 a 100 milhões</option>
-              <option value="100a300">De R$ 100 a 300 milhões</option>
+              <option value="ate360k">Até R$ 360 mil</option>
+              <option value="360ka4_8">De R$ 360 mil a 4,8 milhões</option>
+              <option value="4_8a78">De R$ 4,8 a 78 milhões</option>
+              <option value="78a300">De R$ 78 a 300 milhões</option>
               <option value="300mais">Acima de R$ 300 milhões</option>
             </select>
           </label>
-          <label class="largo">Sistema de gestão (ERP) utilizado <span class="opcional">(opcional)</span><input name="erp" maxlength="80" placeholder="Ex.: TOTVS, SAP, Omie, planilhas…" /></label>
         </div>
         <div id="perfil-eixos"></div>
         <fieldset class="motivos">

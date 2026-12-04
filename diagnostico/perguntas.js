@@ -4,12 +4,12 @@
 window.DIAG = {
   perfil: [
     { id: "propriedade", t: "Como está distribuída a propriedade?", opcoes: [
-      { v: "A1", t: "Um único dono (ou um casal)." },
+      { v: "A1", t: "Um único sócio (ou um casal de sócios)." },
       { v: "A2", t: "Um sócio ou uma família controla, e há outros sócios minoritários." },
-      { v: "A3", t: "O controle é dividido entre dois ou mais sócios ou blocos de sócios." },
+      { v: "A3", t: "O controle é dividido entre dois ou mais sócios." },
     ]},
     { id: "fase", t: "Em que momento está o negócio?", opcoes: [
-      { v: "B1", t: "Inicial: a gestão se concentra no fundador e poucas áreas têm gestor próprio." },
+      { v: "B1", t: "Inicial: a gestão se concentra no(s) sócio(s) e poucas áreas têm gestor próprio." },
       { v: "B2", t: "Expansão: a empresa cresce e já tem áreas com gestores dedicados." },
       { v: "B3", t: "Maturidade: estrutura profissionalizada, várias áreas ou unidades, gestão por camadas." },
     ]},
@@ -30,7 +30,7 @@ window.DIAG = {
         "Já serviram de critério em decisões reais nos últimos 12 meses." ] },
       { id: "D0.2", t: "Planejamento estratégico", o: [
         "Não há metas definidas; a empresa reage ao mercado.",
-        "As metas existem, mas só o dono as conhece.",
+        "As metas existem, mas só os sócios as conhecem.",
         "Há metas anuais, basicamente de faturamento.",
         "Há plano com metas, responsáveis e orçamento.",
         "O plano é acompanhado com indicadores e revisado quando o cenário muda." ] },
@@ -43,7 +43,7 @@ window.DIAG = {
     ]},
     { id: "D1", nome: "Sócios e Propriedade", sub: "Contrato, acordo e patrimônio", perguntas: [
       { id: "D1.1", t: "Contrato social", o: [
-        "Está desatualizado e não reflete quem decide nem quem é dono.",
+        "Está desatualizado e não reflete quem decide nem quem são os sócios.",
         "Está em dia, mas é um modelo padrão, sem regras próprias.",
         "Foi revisado, mas não trata de regras de decisão entre sócios.",
         "Reflete a realidade e define poderes de administração e quóruns.",
@@ -63,7 +63,7 @@ window.DIAG = {
     ]},
     { id: "D2", nome: "Instâncias de Decisão", sub: "Fóruns, conselho e avaliação", perguntas: [
       { id: "D2.1", t: "Onde as decisões estratégicas são tomadas", o: [
-        "O dono decide sozinho, no dia a dia.",
+        "Um sócio decide sozinho, no dia a dia.",
         "Os sócios conversam informalmente quando surge o assunto.",
         "Há reuniões periódicas, mas sem pauta nem ata.",
         "Há reuniões periódicas com pauta, ata e acompanhamento das decisões.",
@@ -90,7 +90,7 @@ window.DIAG = {
         "Cada área tem responsável, atribuições escritas e indicadores próprios." ] },
       { id: "D3.2", t: "Alçadas de aprovação", ajuda: "Quem pode aprovar compras, pagamentos, contratações e descontos, e até que valor.", o: [
         "Não há regra: quem precisa compra, contrata ou paga.",
-        "Tudo passa pelo dono, o que gera gargalo.",
+        "Tudo passa pelos sócios, o que gera gargalo.",
         "Há limites combinados, mas não escritos.",
         "Há matriz de alçadas escrita, por tipo de operação e valor.",
         "A matriz está parametrizada no sistema e é revisada periodicamente." ] },
@@ -110,7 +110,7 @@ window.DIAG = {
         "O mapa é revisado periodicamente e reportado aos sócios ou ao conselho." ] },
       { id: "D4.2", t: "Controles financeiros", o: [
         "A mesma pessoa compra, aprova, paga e concilia.",
-        "O dono confere tudo pessoalmente, sem rotina definida.",
+        "Os sócios conferem tudo pessoalmente, sem rotina definida.",
         "Há alguma separação de funções, mas a conciliação bancária não é mensal.",
         "Há segregação de funções e conciliação bancária mensal documentada.",
         "Os controles-chave estão documentados, com evidência de execução e revisão periódica." ] },
@@ -136,7 +136,7 @@ window.DIAG = {
         "É reforçado com treinamentos e aplicado igualmente a todos, inclusive aos sócios." ] },
       { id: "D5.2", t: "Canal de relato", o: [
         "Não há canal; os problemas chegam por boato ou não chegam.",
-        "O dono diz que a porta está sempre aberta.",
+        "Os sócios dizem que a porta está sempre aberta.",
         "Existe um e-mail ou caixa de sugestões, sem garantia de sigilo.",
         "Há canal com sigilo e anonimato, e os relatos são registrados.",
         "Os relatos são apurados no prazo, por quem não tem conflito, e os resultados chegam aos sócios." ] },

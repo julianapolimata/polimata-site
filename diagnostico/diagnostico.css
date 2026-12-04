@@ -131,3 +131,7 @@ label.check input { width: 18px; height: 18px; margin-top: 3px; flex: none; acce
 .nivel-codigo { min-width: 70px; text-align: center; }
 
 input.travado { background: var(--cream); color: var(--cinza); cursor: not-allowed; }
+
+.caixa-receita { background: var(--cream); border: 1px solid var(--linha); border-radius: 8px; padding: 12px 14px; font-size: 0.92rem; }
+.caixa-receita strong { display: block; color: var(--navy); }
+#cnpj-status.erro-cnpj { color: var(--erro); }
