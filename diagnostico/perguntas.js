@@ -48,7 +48,7 @@ window.DIAG = {
         "Foi revisado, mas não trata de regras de decisão entre sócios.",
         "Reflete a realidade e define poderes de administração e quóruns.",
         "É revisado periodicamente com assessoria e está alinhado ao acordo de sócios." ] },
-      { id: "D1.2", t: "Acordo de sócios", nota: "Conta para empresas com mais de um sócio.", o: [
+      { id: "D1.2", t: "Acordo de sócios", nota: "Prática esperada para empresas com mais de um sócio.", o: [
         "Não existe.",
         "As regras foram combinadas verbalmente.",
         "Está em elaboração ou cobre só parte dos temas.",
@@ -68,13 +68,13 @@ window.DIAG = {
         "Há reuniões periódicas, mas sem pauta nem ata.",
         "Há reuniões periódicas com pauta, ata e acompanhamento das decisões.",
         "Há calendário anual, material enviado com antecedência e pendências cobradas." ] },
-      { id: "D2.2", t: "Conselho consultivo ou de administração", nota: "Conta para empresas em expansão ou consolidadas.", o: [
+      { id: "D2.2", t: "Conselho consultivo ou de administração", nota: "Prática esperada para empresas em expansão ou consolidadas.", o: [
         "Não há conselho nem apoio externo.",
         "Os sócios ouvem mentores ou pessoas de confiança, informalmente.",
         "Existe um conselho, formado só por sócios ou familiares.",
         "Há conselho consultivo com ao menos um membro externo e reuniões regulares.",
         "O conselho tem membro independente, regimento e avaliação periódica." ] },
-      { id: "D2.3", t: "Avaliação da gestão", nota: "Conta para empresas em expansão ou consolidadas.", o: [
+      { id: "D2.3", t: "Avaliação da gestão", nota: "Prática esperada para empresas em expansão ou consolidadas.", o: [
         "Ninguém avalia formalmente o desempenho da gestão.",
         "A avaliação acontece só quando algo dá errado.",
         "Os resultados são revistos, mas sem critérios definidos.",
@@ -210,7 +210,7 @@ window.DIAG = {
         "Há um sucessor presumido, sem preparação estruturada.",
         "Há plano de sucessão na gestão e na propriedade, com prazos.",
         "O plano está em execução, com preparação dos sucessores e revisão periódica." ] },
-      { id: "D6.3", t: "Fórum e acordos da família", nota: "Conta a partir da segunda geração.", o: [
+      { id: "D6.3", t: "Fórum e acordos da família", nota: "Prática esperada a partir da segunda geração.", o: [
         "Assuntos de família e de empresa se misturam.",
         "A família conversa sobre a empresa só em ocasiões pontuais.",
         "Há reuniões familiares, sem regras.",
