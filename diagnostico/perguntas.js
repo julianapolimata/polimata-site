@@ -9,7 +9,7 @@ window.DIAG = {
       { v: "A3", t: "Controle compartilhado entre dois ou mais sócios." },
     ]},
     { id: "fase", t: "Em que momento está o negócio?", opcoes: [
-      { v: "B1", t: "Centralizada: a gestão está nas mãos do(s) sócio(s) e poucas áreas têm gestor próprio." },
+      { v: "B1", t: "Centralizada: a gestão está nas mãos do(s) sócio(s) e poucas áreas (ou nenhuma) têm gestor próprio." },
       { v: "B2", t: "Em expansão: a empresa cresce e já tem áreas com gestores dedicados." },
       { v: "B3", t: "Consolidada: estrutura profissionalizada, várias áreas ou unidades, gestão por camadas." },
     ]},
