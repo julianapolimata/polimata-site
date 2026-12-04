@@ -83,7 +83,7 @@ window.DIAG = {
     { id: "D3", nome: "Diretoria e Gestão", sub: "Papéis, alçadas de aprovação e metas de quem conduz a empresa.", perguntas: [
       { id: "D3.1", t: "Papéis e responsabilidades", o: [
         "As funções não são claras; as pessoas executam atividades diversas.",
-        "As funções são conhecidas, mas não estão escritas.",
+        "As funções são conhecidas, mas não estão formalmente descritas.",
         "Há organograma, mas ele não reflete a prática.",
         "Organograma e responsabilidades estão definidos e atualizados.",
         "Cada área tem responsável, atribuições escritas e indicadores próprios." ] },
