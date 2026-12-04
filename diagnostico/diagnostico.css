@@ -146,3 +146,6 @@ input.travado { background: var(--cream); color: var(--cinza); cursor: not-allow
 .eixo-perfil legend { font-size: 0.9rem; font-weight: 500; color: var(--navy); margin-bottom: 2px; }
 .eixo-perfil .opcao { background: #fff; }
 .motivos { margin-top: 28px; }
+
+.pergunta.falta { border-color: var(--erro); box-shadow: 0 0 0 2px rgba(161,49,31,.12); }
+.pergunta.falta legend::after { content: " · falta responder"; color: var(--erro); font-weight: 500; font-size: .85rem; }

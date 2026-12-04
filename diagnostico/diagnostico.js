@@ -231,9 +231,15 @@
     $("barra-perguntas").style.width = ((estado.passo + 2) / total * 100) + "%";
     var lista = $("lista-perguntas");
     lista.textContent = "";
-    et.perguntas.forEach(function (q) {
+    // Numeração contínua ao longo do questionário
+    var antes = 0;
+    for (var k = 0; k < estado.passo; k++) antes += estado.etapas[k].perguntas.length;
+    et.perguntas.forEach(function (q, idx) {
       var fs = el("fieldset", "pergunta");
-      fs.appendChild(el("legend", null, q.t));
+      fs.id = "q-" + q.id.replace(".", "-");
+      fs.dataset.num = antes + idx + 1;
+      fs.appendChild(el("legend", null, (antes + idx + 1) + ". " + q.t));
+      fs.addEventListener("change", function () { fs.classList.remove("falta"); });
       if (q.ajuda) fs.appendChild(el("p", "ajuda", q.ajuda));
       var ops = q.o.map(function (t, i) { return { v: String(i), t: t }; });
       ops.push({ v: "ns", t: "Não sei" });
@@ -255,10 +261,17 @@
   $("form-dim").addEventListener("submit", function (e) {
     e.preventDefault();
     var et = estado.etapas[estado.passo];
-    for (var i = 0; i < et.perguntas.length; i++) {
-      var v = marcado(et.perguntas[i].id);
-      if (!v) { erro("erro-dim", "Responda todas as perguntas desta etapa."); return; }
-      estado.respostas[et.perguntas[i].id] = v;
+    var faltam = [], primeira = null;
+    et.perguntas.forEach(function (q) {
+      var fs = $("q-" + q.id.replace(".", "-"));
+      var v = marcado(q.id);
+      if (!v) { faltam.push(fs.dataset.num); fs.classList.add("falta"); if (!primeira) primeira = fs; }
+      else { estado.respostas[q.id] = v; }
+    });
+    if (faltam.length) {
+      erro("erro-dim", faltam.length === 1 ? "Falta responder a pergunta " + faltam[0] + "." : "Falta responder as perguntas " + faltam.slice(0, -1).join(", ") + " e " + faltam[faltam.length - 1] + ".");
+      primeira.scrollIntoView({ behavior: "smooth", block: "center" });
+      return;
     }
     if (estado.passo < estado.etapas.length - 1) { estado.passo++; renderEtapa(); }
     else { mostrar("tela-envio"); }
@@ -335,7 +348,10 @@
     res.proximo_estagio.forEach(function (t) { prox.appendChild(el("li", null, t)); });
     $("bloco-proximo").classList.toggle("oculto", !res.proximo_estagio.length);
 
-    var msg = "Olá, Juliana! Concluí o autodiagnóstico de governança da " + estado.perfil.empresa + " e gostaria de agendar a devolutiva.";
+    var cargos = { socio: "sócio(a)", diretor: "diretor(a)", gestor: "gestor(a)" };
+    var quem = estado.perfil.nome.trim().split(/\s+/)[0];
+    var papel = cargos[estado.perfil.cargo] ? ", " + cargos[estado.perfil.cargo] + " da " : ", da ";
+    var msg = "Olá, Juliana! Sou " + quem + papel + estado.perfil.empresa + ". Concluí o autodiagnóstico de governança da Polímata e gostaria de agendar a devolutiva.";
     $("btn-devolutiva").href = "https://wa.me/5519997793378?text=" + encodeURIComponent(msg);
     mostrar("tela-resultado");
   }
