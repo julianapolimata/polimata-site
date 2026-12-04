@@ -339,8 +339,12 @@
     $("res-indice").textContent = res.indice + "%";
     $("res-nome").textContent = res.estagio.nome;
     $("res-descricao").textContent = res.estagio.leitura;
-    document.querySelectorAll(".regua-passo").forEach(function (p) {
+    // Medidor: cada estágio preenchido até a aderência; o estágio atual em destaque
+    document.querySelectorAll(".medidor-passo").forEach(function (p) {
       p.classList.toggle("atual", p.getAttribute("data-n") === res.estagio.nome);
+      var i = p.querySelector("i"); if (!i) return;
+      var pct = Math.max(0, Math.min(100, (res.indice - Number(p.getAttribute("data-ini"))) / 20 * 100));
+      i.style.width = Math.round(pct) + "%";
     });
     $("res-opacidade").classList.toggle("oculto", !res.opacidade);
 
