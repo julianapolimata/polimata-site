@@ -224,6 +224,7 @@
     if (!prop || !fase || !fam) { erro("erro-perfil", "Responda às perguntas sobre a empresa."); eixos.scrollIntoView(); return; }
     var motivos = Array.prototype.map.call(fp.querySelectorAll('input[name="motivacao"]:checked'), function (c) { return c.value; });
     if (!motivos.length) { erro("erro-perfil", "Selecione ao menos um motivo."); return; }
+    if (motivos.indexOf("outro") >= 0 && !fp.motivacao_outro.value.trim()) { erro("erro-perfil", "Descreva o outro motivo."); fp.motivacao_outro.focus(); return; }
     erro("erro-perfil", "");
 
     estado.perfil = {
