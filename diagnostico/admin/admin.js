@@ -17,7 +17,7 @@
     funcionarios: { ate9: "Até 9", "10a49": "10 a 49", "50a99": "50 a 99", "100a249": "100 a 249", "250a499": "250 a 499", "500mais": "500+" },
     cnpjs: { "1": "1", "2a3": "2 a 3", "4mais": "4 ou mais" },
     propriedade: { A1: "A1 · Sócio único", A2: "A2 · Controlador com minoritários", A3: "A3 · Controle dividido" },
-    fase: { B1: "B1 · Centralizada", B2: "B2 · Em expansão", B3: "B3 · Consolidada" },
+    fase: { B1: "B1 · Em estruturação", B2: "B2 · Em expansão", B3: "B3 · Consolidada" },
     familia: { C0: "C0 · Não familiar", C1: "C1 · Fundadores", C2: "C2 · 2ª geração", C3: "C3 · 3ª geração ou ramos" },
     faturamento: { ate360k: "Até R$ 360 mil (ME)", "360ka4_8": "R$ 360 mil a 4,8 mi (EPP)", "4_8a78": "R$ 4,8 a 78 mi (Presumido possível)", "78a300": "R$ 78 a 300 mi (Lucro Real)", "300mais": "Acima de R$ 300 mi (grande porte)" },
     motivacao: { crescimento: "Crescimento", organizacao: "Organizar a gestão", financeiro: "Desorganização financeira", sucessao: "Sucessão", socio_investidor: "Sócio/investidor", exigencia: "Exigência externa", outro: "Outro" },
