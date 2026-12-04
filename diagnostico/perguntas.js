@@ -154,6 +154,12 @@ window.DIAG = {
         "Há fluxo de caixa projetado para o mês, atualizado de vez em quando.",
         "Há fluxo de caixa projetado para 90 dias ou mais, atualizado toda semana.",
         "A projeção orienta decisões (investimentos, prazos, captação) e há reserva mínima definida." ] },
+      { id: "D7.5", t: "Destino dos recursos", ajuda: "Para onde vai o dinheiro que entra na empresa.", o: [
+        "Não se sabe ao certo: o dinheiro entra e sai sem registro de para onde foi.",
+        "Sabe-se das saídas grandes (folha, fornecedores), mas o restante se perde.",
+        "As saídas são registradas, mas sem separar por natureza.",
+        "As saídas são classificadas e conferidas todo mês, e os sócios sabem quanto foi para operação, impostos, dívidas, investimentos e retiradas.",
+        "O destino dos recursos é comparado com o orçado e orienta decisões de corte, investimento e distribuição aos sócios." ] },
       { id: "D7.2", t: "Recebimentos e inadimplência", o: [
         "Não se sabe ao certo quem está devendo.",
         "Cobra-se quando o caixa aperta.",
