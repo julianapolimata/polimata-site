@@ -348,18 +348,16 @@
     var barras = $("res-dimensoes");
     barras.textContent = "";
     var temFamilia = false;
+    // O que cada dimensão avalia, com a aderência de cada uma
     res.dimensoes.forEach(function (d) {
-      if (!d.separada) return; // as demais já estão no radar
-      temFamilia = true;
-      var linha = el("div", "barra-linha" + (d.separada ? " barra-separada" : ""));
-      linha.appendChild(el("span", "barra-nome", d.nome));
-      var trilho = el("div", "barra-trilho");
-      var cheio = el("div", "barra-cheia");
-      cheio.style.width = d.indice + "%";
-      trilho.appendChild(cheio);
-      linha.appendChild(trilho);
-      linha.appendChild(el("span", "barra-valor", String(d.indice)));
-      barras.appendChild(linha);
+      if (d.separada) temFamilia = true;
+      var item = el("div", "dim-item" + (d.separada ? " dim-separada" : ""));
+      var topo = el("div", "dim-topo");
+      topo.appendChild(el("strong", null, d.nome + (d.separada ? " *" : "")));
+      topo.appendChild(el("span", "dim-valor", d.indice + "%"));
+      item.appendChild(topo);
+      if (d.descricao) item.appendChild(el("p", null, d.descricao));
+      barras.appendChild(item);
     });
     $("res-nota-familia").classList.toggle("oculto", !temFamilia);
 

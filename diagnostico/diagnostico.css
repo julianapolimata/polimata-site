@@ -165,3 +165,12 @@ input.travado { background: var(--cream); color: var(--cinza); cursor: not-allow
 .nivel-codigo { text-align: center; min-width: 96px; }
 .nivel-legenda { display: block; font-family: 'Montserrat', sans-serif; font-size: 0.68rem; font-weight: 500; line-height: 1.3; color: #D9E2EC; letter-spacing: 0; margin-top: 6px; max-width: 110px; }
 .nivel-rotulo { font-size: 0.72rem; letter-spacing: .1em; text-transform: uppercase; color: var(--copper); font-weight: 600; }
+
+.credito { font-size: 0.76rem; color: var(--cinza); margin-top: -8px; }
+.lista-dim { margin: 4px 0 8px; }
+.dim-item { padding: 10px 0; border-bottom: 1px solid var(--linha); }
+.dim-item:last-child { border-bottom: none; }
+.dim-topo { display: flex; justify-content: space-between; gap: 12px; color: var(--navy); }
+.dim-valor { font-weight: 600; color: var(--copper-deep); font-variant-numeric: tabular-nums; }
+.dim-item p { margin: 2px 0 0; font-size: 0.88rem; color: var(--cinza); }
+.dim-separada { border-top: 1px dashed var(--linha); margin-top: 6px; }

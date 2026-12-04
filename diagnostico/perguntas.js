@@ -21,7 +21,7 @@ window.DIAG = {
     ]},
   ],
   dimensoes: [
-    { id: "D0", nome: "Fundamentos", sub: "Propósito, estratégia e gestão", perguntas: [
+    { id: "D0", nome: "Direcionamento Estratégico", sub: "Propósito, plano estratégico e os indicadores usados para acompanhar o rumo da empresa.", perguntas: [
       { id: "D0.1", t: "Propósito e valores da empresa", o: [
         "Nunca foram definidos.",
         "Existem na cabeça dos sócios, mas não estão escritos.",
@@ -41,7 +41,7 @@ window.DIAG = {
         "DRE gerencial, fluxo de caixa e indicadores saem todo mês, no prazo.",
         "Os indicadores são discutidos em reunião periódica e geram plano de ação." ] },
     ]},
-    { id: "D1", nome: "Sócios e Propriedade", sub: "Contrato, acordo e patrimônio", perguntas: [
+    { id: "D1", nome: "Sócios e Propriedade", sub: "Regras entre os sócios e separação entre o patrimônio deles e o da empresa.", perguntas: [
       { id: "D1.1", t: "Contrato social", o: [
         "Está desatualizado e não reflete quem decide nem quem são os sócios.",
         "Está em dia, mas é um modelo padrão, sem regras próprias.",
@@ -61,7 +61,7 @@ window.DIAG = {
         "Há pró-labore definido e distribuição de lucros formalizada.",
         "Há política de remuneração e distribuição aprovada pelos sócios e respeitada mesmo em anos difíceis." ] },
     ]},
-    { id: "D2", nome: "Instâncias de Decisão", sub: "Fóruns, conselho e avaliação", perguntas: [
+    { id: "D2", nome: "Instâncias de Decisão", sub: "Onde e como as decisões estratégicas são tomadas, registradas e acompanhadas.", perguntas: [
       { id: "D2.1", t: "Onde as decisões estratégicas são tomadas", o: [
         "Um sócio decide sozinho, no dia a dia.",
         "Os sócios conversam informalmente quando surge o assunto.",
@@ -81,7 +81,7 @@ window.DIAG = {
         "Sócios ou conselho avaliam a diretoria anualmente, com base em metas.",
         "A diretoria e o próprio fórum de decisão são avaliados, e a avaliação gera plano de desenvolvimento." ] },
     ]},
-    { id: "D3", nome: "Diretoria e Gestão", sub: "Papéis, alçadas e metas", perguntas: [
+    { id: "D3", nome: "Diretoria e Gestão", sub: "Papéis, limites de aprovação e metas de quem conduz a empresa.", perguntas: [
       { id: "D3.1", t: "Papéis e responsabilidades", o: [
         "Todo mundo faz um pouco de tudo; as funções não são claras.",
         "As funções são conhecidas, mas não estão escritas.",
@@ -101,7 +101,7 @@ window.DIAG = {
         "Há metas acompanhadas e avaliação anual de desempenho.",
         "Metas, avaliação e remuneração variável estão conectadas ao plano estratégico." ] },
     ]},
-    { id: "D8", nome: "Processos e Controles Internos", sub: "Processos documentados e controles nas áreas críticas", perguntas: [
+    { id: "D8", nome: "Processos e Controles Internos", sub: "Como as atividades são feitas e conferidas para evitar erros, perdas e desvios.", perguntas: [
       { id: "D8.1", t: "Processos documentados", o: [
         "Os processos não estão descritos; cada um faz do seu jeito.",
         "Os processos são conhecidos, mas só \u201cna cabeça\u201d de quem executa.",
@@ -114,26 +114,12 @@ window.DIAG = {
         "Há controles em algumas áreas, mas sem registro de que foram feitos.",
         "As áreas críticas têm controles com responsável, frequência e evidência.",
         "Os controles estão ligados aos riscos de cada processo (matriz de riscos e controles) e são revistos quando o processo muda." ] },
-    ]},
-    { id: "D4", nome: "Riscos e Controles", sub: "Riscos, controles, números e dados", perguntas: [
-      { id: "D4.1", t: "Gestão de riscos", o: [
-        "Os riscos nunca foram discutidos de forma estruturada.",
-        "Os sócios conhecem os riscos, mas nada está registrado.",
-        "Os principais riscos foram listados uma vez.",
-        "Há mapa de riscos com responsáveis e planos de resposta.",
-        "O mapa é revisado periodicamente e reportado aos sócios ou ao conselho." ] },
       { id: "D4.2", t: "Controles financeiros", o: [
         "A mesma pessoa compra, aprova, paga e concilia.",
         "Os sócios conferem tudo pessoalmente, sem rotina definida.",
         "Há alguma separação de funções, mas a conciliação bancária não é mensal.",
         "Há segregação de funções e conciliação bancária mensal documentada.",
         "Os controles-chave estão documentados, com evidência de execução e revisão periódica." ] },
-      { id: "D4.3", t: "Confiabilidade dos números", o: [
-        "A contabilidade serve basicamente para atender o fisco.",
-        "A contabilidade é feita, mas os sócios não confiam totalmente nos números.",
-        "Os balancetes são conciliados e revisados todo mês com a contabilidade.",
-        "Há revisão independente periódica das demonstrações.",
-        "Há auditoria independente anual e monitoramento interno dos controles." ] },
       { id: "D4.4", t: "Tecnologia e dados pessoais", o: [
         "As informações ficam em planilhas e e-mails, sem cópia de segurança.",
         "Há sistema de gestão, mas os acessos são compartilhados e não há rotina de cópia de segurança.",
@@ -141,7 +127,13 @@ window.DIAG = {
         "Os acessos seguem a função de cada pessoa, a cópia de segurança é testada e a empresa sabe quais dados pessoais trata (LGPD).",
         "Acessos e cópias de segurança são revisados periodicamente e há um responsável por privacidade e segurança da informação." ] },
     ]},
-    { id: "D5", nome: "Conduta e Conflitos", sub: "Código, canal e partes relacionadas", perguntas: [
+    { id: "D4", nome: "Riscos e Integridade", sub: "Conhecimento dos riscos do negócio, regras de conduta, canal de relato e cuidado com conflitos de interesse.", perguntas: [
+      { id: "D4.1", t: "Gestão de riscos", o: [
+        "Os riscos nunca foram discutidos de forma estruturada.",
+        "Os sócios conhecem os riscos, mas nada está registrado.",
+        "Os principais riscos foram listados uma vez.",
+        "Há mapa de riscos com responsáveis e planos de resposta.",
+        "O mapa é revisado periodicamente e reportado aos sócios ou ao conselho." ] },
       { id: "D5.1", t: "Código de conduta", o: [
         "Não existe.",
         "As regras de conduta são passadas verbalmente.",
@@ -161,7 +153,13 @@ window.DIAG = {
         "Há regra escrita para transações com partes relacionadas.",
         "As transações são aprovadas por quem não tem conflito e ficam registradas." ] },
     ]},
-    { id: "D7", nome: "Finanças e Caixa", sub: "Caixa, recebimentos, margem e orçamento", perguntas: [
+    { id: "D7", nome: "Finanças e Caixa", sub: "Confiabilidade dos números, visibilidade do caixa, destino dos recursos, margem e orçamento.", perguntas: [
+      { id: "D4.3", t: "Confiabilidade dos números", o: [
+        "A contabilidade serve basicamente para atender o fisco.",
+        "A contabilidade é feita, mas os sócios não confiam totalmente nos números.",
+        "Os balancetes são conciliados e revisados todo mês com a contabilidade.",
+        "Há revisão independente periódica das demonstrações.",
+        "Há auditoria independente anual e monitoramento interno dos controles." ] },
       { id: "D7.1", t: "Visibilidade do caixa", o: [
         "Não há projeção; olha-se o saldo do dia.",
         "Projeta-se o caixa de poucos dias, quando aperta.",
@@ -193,7 +191,7 @@ window.DIAG = {
         "O orçamento é comparado todo mês com o realizado, e as dívidas estão consolidadas com juros e vencimentos.",
         "Desvios do orçamento geram ação, e a estrutura de dívidas é revista periodicamente com os sócios." ] },
     ]},
-    { id: "D6", nome: "Família Empresária", sub: "Familiares, sucessão e protocolo", familiar: true, perguntas: [
+    { id: "D6", nome: "Família Empresária", sub: "Regras para familiares na empresa, sucessão e acordos da família.", familiar: true, perguntas: [
       { id: "D6.1", t: "Familiares trabalhando na empresa", o: [
         "Qualquer familiar pode entrar, em qualquer função.",
         "Há um entendimento informal sobre quem entra.",
