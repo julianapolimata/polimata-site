@@ -139,3 +139,10 @@ input.travado { background: var(--cream); color: var(--cinza); cursor: not-allow
 .base-metodo { margin-top: 4px; }
 .nota-isencao { border-left: 3px solid var(--copper); background: #fff; padding: 12px 14px; border-radius: 0 8px 8px 0; font-size: 0.88rem; color: var(--cinza); margin: 4px 0 26px; }
 .nota-isencao strong { display: block; color: var(--navy); font-size: 0.78rem; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 4px; }
+
+/* Perfil: as três perguntas do momento da empresa no mesmo estilo dos demais campos */
+.secao-perfil { margin: 30px 0 4px; padding-top: 20px; border-top: 1px solid var(--linha); font-family: 'Raleway', sans-serif; font-weight: 500; font-size: 1.2rem; }
+.eixo-perfil { margin: 18px 0 0; }
+.eixo-perfil legend { font-size: 0.9rem; font-weight: 500; color: var(--navy); margin-bottom: 2px; }
+.eixo-perfil .opcao { background: #fff; }
+.motivos { margin-top: 28px; }

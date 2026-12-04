@@ -55,7 +55,7 @@
   // ---------- perfil: eixos A, B e C
   var eixos = $("perfil-eixos");
   D.perfil.forEach(function (e) {
-    var fs = el("fieldset", "pergunta");
+    var fs = el("fieldset", "eixo-perfil");
     fs.appendChild(el("legend", null, e.t + " *"));
     e.opcoes.forEach(function (o) {
       var l = el("label", "opcao");
