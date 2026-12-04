@@ -7,8 +7,14 @@
 
   // O código do convite vem depois do "#": nunca vai para logs de servidor
   // nem para cabeçalhos de referência. Sai da barra de endereço ao abrir.
+  // Enquanto a aba estiver aberta, o código fica guardado só nela (sessionStorage),
+  // para que recarregar a página não tire o acesso. Ao enviar, é apagado.
+  var CHAVE_SESSAO = "polimata-diagnostico-convite";
+  function guardar(t) { try { if (t) sessionStorage.setItem(CHAVE_SESSAO, t); else sessionStorage.removeItem(CHAVE_SESSAO); } catch (e) {} }
+  function lembrado() { try { return sessionStorage.getItem(CHAVE_SESSAO); } catch (e) { return null; } }
   var token = (location.hash.match(/[#&]c=([A-Za-z0-9_-]{32,64})/) || [])[1] || null;
   if (location.hash) history.replaceState(null, "", location.pathname);
+  if (token) guardar(token); else token = lembrado();
 
   var estado = { perfil: null, respostas: {}, etapas: [], passo: 0, enviado: false };
 
@@ -64,12 +70,18 @@
   // ---------- abertura
   if (!token) { mostrar("tela-convite"); return; }
   chamar({ acao: "abrir" }).then(function (r) {
-    if (!r.ok) { mostrar("tela-convite"); return; }
+    if (!r.ok) { guardar(null); mostrar("tela-convite"); return; }
     var f = $("form-perfil");
     if (r.prefill) {
       if (r.prefill.nome) f.nome.value = r.prefill.nome;
       if (r.prefill.email) f.email.value = r.prefill.email;
       if (r.prefill.empresa) f.empresa.value = r.prefill.empresa;
+    }
+    if (r.email_fixo) {
+      // O convite é exclusivo deste e-mail
+      f.email.readOnly = true;
+      f.email.classList.add("travado");
+      $("nota-email").classList.remove("oculto");
     }
     mostrar("tela-intro");
   }).catch(function () { mostrar("tela-convite"); });
@@ -183,9 +195,10 @@
       acao: "enviar", perfil: estado.perfil, respostas: estado.respostas,
       consentimento: true, hp: fp.site.value,
     }).then(function (r) {
-      if (r.ok && r.resultado) { estado.enviado = true; mostrarResultado(r.resultado); return; }
+      if (r.ok && r.resultado) { estado.enviado = true; guardar(null); mostrarResultado(r.resultado); return; }
       b.disabled = false; b.textContent = "Ver meu resultado";
-      if (r.erro === "convite_invalido") erro("erro-envio", "Este convite expirou ou já foi utilizado. Fale com a Polímata.");
+      if (r.erro === "convite_invalido") { guardar(null); erro("erro-envio", "Este convite expirou ou já foi utilizado. Fale com a Polímata."); }
+      else if (r.erro === "email_diferente") erro("erro-envio", "Este convite é exclusivo do e-mail para o qual foi enviado.");
       else if (r.erro === "dados_invalidos") erro("erro-envio", "Alguma informação não foi aceita. Volte e confira os dados.");
       else erro("erro-envio", "Não foi possível enviar agora. Tente novamente em instantes.");
     }).catch(function () {

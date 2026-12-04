@@ -93,7 +93,7 @@
         <form id="form-convite" class="caixa" novalidate>
           <div class="grade">
             <label>Nome do contato<input name="contato_nome" maxlength="120" /></label>
-            <label>E-mail do contato<input name="contato_email" type="email" maxlength="200" /></label>
+            <label>E-mail do contato *<input name="contato_email" type="email" maxlength="200" required /></label>
             <label>Empresa<input name="empresa" maxlength="160" /></label>
             <label>Validade
               <select name="validade_dias">
@@ -105,7 +105,7 @@
             </label>
             <label class="largo">Observação interna<input name="observacao" maxlength="500" placeholder="Ex.: indicação do Fulano, conheci no evento X" /></label>
           </div>
-          <p class="discreto">Nome, e-mail e empresa aparecem já preenchidos para o contato.</p>
+          <p class="discreto">Nome, e-mail e empresa aparecem já preenchidos para o contato. O convite só aceita respostas do e-mail informado.</p><p class="erro oculto" id="erro-convite" role="alert"></p>
           <div class="acoes"><button class="btn btn-primario" type="submit">Gerar link</button></div>
         </form>
         <div id="convite-gerado" class="caixa oculto">

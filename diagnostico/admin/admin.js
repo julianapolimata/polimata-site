@@ -153,6 +153,8 @@
   $("form-convite").addEventListener("submit", async function (e) {
     e.preventDefault();
     var f = this;
+    if (!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(f.contato_email.value.trim())) { erro("erro-convite", "Informe o e-mail do contato: o convite é exclusivo dele."); return; }
+    erro("erro-convite", "");
     var r = await api({
       acao: "criar_convite", contato_nome: f.contato_nome.value, contato_email: f.contato_email.value,
       empresa: f.empresa.value, observacao: f.observacao.value, validade_dias: Number(f.validade_dias.value),
