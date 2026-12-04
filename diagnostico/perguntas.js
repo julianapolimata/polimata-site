@@ -80,7 +80,7 @@ window.DIAG = {
         "Sócios ou conselho avaliam a diretoria anualmente, com base em metas.",
         "A diretoria e o próprio fórum de decisão são avaliados, e o resultado gera plano de desenvolvimento." ] },
     ]},
-    { id: "D3", nome: "Diretoria e Gestão", sub: "Papéis, limites de aprovação e metas de quem conduz a empresa.", perguntas: [
+    { id: "D3", nome: "Diretoria e Gestão", sub: "Papéis, alçadas de aprovação e metas de quem conduz a empresa.", perguntas: [
       { id: "D3.1", t: "Papéis e responsabilidades", o: [
         "As funções não são claras; as pessoas executam atividades diversas.",
         "As funções são conhecidas, mas não estão escritas.",
