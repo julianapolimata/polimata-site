@@ -68,13 +68,13 @@ window.DIAG = {
         "Há reuniões periódicas, mas sem pauta nem ata.",
         "Há reuniões periódicas com pauta, ata e acompanhamento das decisões.",
         "Há calendário anual, material enviado com antecedência e pendências cobradas." ] },
-      { id: "D2.2", t: "Conselho consultivo ou de administração", nota: "Conta para empresas em expansão ou maturidade.", o: [
+      { id: "D2.2", t: "Conselho consultivo ou de administração", nota: "Conta para empresas em expansão ou consolidadas.", o: [
         "Não há conselho nem apoio externo.",
         "Os sócios ouvem mentores ou pessoas de confiança, informalmente.",
         "Existe um conselho, formado só por sócios ou familiares.",
         "Há conselho consultivo com ao menos um membro externo e reuniões regulares.",
         "O conselho tem membro independente, regimento e avaliação periódica." ] },
-      { id: "D2.3", t: "Avaliação da gestão", nota: "Conta para empresas em expansão ou maturidade.", o: [
+      { id: "D2.3", t: "Avaliação da gestão", nota: "Conta para empresas em expansão ou consolidadas.", o: [
         "Ninguém avalia formalmente o desempenho da gestão.",
         "A avaliação acontece só quando algo dá errado.",
         "Os resultados são revistos, mas sem critérios definidos.",
