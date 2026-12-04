@@ -135,7 +135,7 @@
       tr.appendChild(el("td", null, c.empresa || "—"));
       tr.appendChild(el("td", null, [c.contato_nome, c.contato_email].filter(Boolean).join(" · ") || "—"));
       tr.appendChild(el("td", null, situacao(c)));
-      var td = el("td");
+      var td = el("td", "acoes-convite");
       if (!c.usado_em && !c.cancelado_em && new Date(c.expira_em) > new Date()) {
         var b = el("button", "btn btn-secundario btn-pequeno", "Cancelar");
         b.type = "button";

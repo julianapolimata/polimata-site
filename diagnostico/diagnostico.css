@@ -211,3 +211,9 @@ input.travado { background: var(--cream); color: var(--cinza); cursor: not-allow
 .link-linha .link-gerado { flex: 1; margin: 0; font-size: 0.78rem; padding: 10px 12px; }
 .link-linha .btn { white-space: nowrap; }
 @media (max-width: 480px) { .link-linha { flex-direction: column; } }
+
+/* Área restrita: cabeçalho fixo, painel mais largo e botões lado a lado */
+body.admin .topo { position: sticky; top: 0; z-index: 20; }
+body.admin .topo-inner, body.admin .container { max-width: 1200px; }
+.tabela td.acoes-convite { white-space: nowrap; text-align: right; }
+.tabela td.acoes-convite .btn + .btn { margin-left: 6px; }
