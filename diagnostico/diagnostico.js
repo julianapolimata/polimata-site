@@ -266,7 +266,7 @@
     var grupoDe = {};
     et.grupos.forEach(function (g) { grupoDe[g.perguntas[0].id] = g.dim; });
     et.perguntas.forEach(function (q, idx) {
-      if (grupoDe[q.id]) lista.appendChild(el("h3", "grupo-dim", grupoDe[q.id].nome));
+      if (grupoDe[q.id] && et.grupos.length > 1) lista.appendChild(el("h3", "grupo-dim", grupoDe[q.id].nome));
       var fs = el("fieldset", "pergunta");
       fs.id = "q-" + q.id.replace(".", "-");
       fs.dataset.num = antes + idx + 1;
@@ -419,7 +419,7 @@
     });
     $("bloco-ajuda").classList.toggle("oculto", !(res.ajuda && res.ajuda.length));
 
-    var cargos = { socio: "sócio(a)", diretor: "diretor(a)", gestor: "gestor(a)" };
+    var cargos = { socio: "sócio(a)", diretor: "diretor(a)", gestor: "gestor(a)", assessor: "contador(a) ou assessor(a) externo(a)" };
     var quem = estado.perfil.nome.trim().split(/\s+/)[0];
     var papel = cargos[estado.perfil.cargo] ? ", " + cargos[estado.perfil.cargo] + " da " : ", da ";
     var msg = "Olá, Juliana! Sou " + quem + papel + estado.perfil.empresa + ". Concluí o autodiagnóstico de governança da Polímata e gostaria de agendar a devolutiva.";

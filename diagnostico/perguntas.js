@@ -30,72 +30,77 @@ window.DIAG = {
     { id: "D0", nome: "Direcionamento Estratégico", sub: "Plano estratégico e os indicadores usados para acompanhar o rumo da empresa.", perguntas: [
       { id: "D0.2", t: "Planejamento estratégico", o: [
         "Não há metas definidas; a empresa reage ao mercado.",
-        "Há metas, mas restritas ao faturamento ou conhecidas apenas pelos sócios.",
+        "Há metas, mas não há plano com responsáveis e orçamento.",
         "Há plano com metas, responsáveis e orçamento.",
         "O plano é acompanhado com indicadores e revisado quando o cenário muda." ] },
-      { id: "D0.3", t: "Relatórios gerenciais e indicadores", o: [
-        "As decisões se baseiam no saldo bancário e na percepção dos sócios.",
-        "Há relatórios (DRE, fluxo de caixa), mas são esporádicos, entregues com atraso ou pouco discutidos.",
-        "DRE gerencial, fluxo de caixa e indicadores são produzidos mensalmente, no prazo.",
+      { id: "D0.3", t: "Indicadores de desempenho", o: [
+        "Não há indicadores; as decisões se baseiam na percepção dos sócios.",
+        "Alguns números são acompanhados esporadicamente, sob demanda.",
+        "Há um conjunto definido de indicadores do negócio (vendas, operação, clientes), atualizado mensalmente.",
         "Os indicadores são discutidos em reunião periódica e geram plano de ação." ] },
     ]},
     { id: "D1", nome: "Sócios e Propriedade", sub: "Regras da sociedade e separação entre o patrimônio dos sócios e o da empresa.", perguntas: [
       { id: "D1.2", t: "Acordo de sócios", nota: "Prática esperada para empresas com mais de um sócio.", o: [
         "Não existe.",
-        "As regras foram combinadas apenas verbalmente, ou o acordo ainda está incompleto.",
-        "Está assinado e trata de entrada, saída, sucessão e conflitos.",
-        "Está assinado, é conhecido por todos os sócios e é revisado periodicamente." ] },
+        "As regras foram combinadas apenas verbalmente, ou o acordo está em elaboração.",
+        "Está assinado, mas não trata de todos os temas (entrada, saída, sucessão e conflitos).",
+        "Está assinado, trata de entrada, saída, sucessão e conflitos e é revisado periodicamente." ] },
       { id: "D1.3", t: "Patrimônio dos sócios × patrimônio da empresa", o: [
         "As contas pessoais e as da empresa se misturam.",
-        "As contas são separadas, mas a empresa paga despesas pessoais, ou as retiradas não seguem critérios definidos.",
+        "As contas são separadas, mas as retiradas dos sócios não seguem critérios definidos.",
         "Há pró-labore definido e distribuição de lucros formalizada.",
         "Há política de remuneração e distribuição aprovada pelos sócios e cumprida mesmo em períodos de resultado menor." ] },
     ]},
     { id: "D2", nome: "Instâncias de Decisão", sub: "Onde e como as decisões estratégicas são tomadas, registradas e acompanhadas.", perguntas: [
       { id: "D2.1", t: "Onde as decisões estratégicas são tomadas", o: [
-        "As decisões são tomadas por um único sócio, no dia a dia.",
-        "Os sócios discutem os temas à medida que surgem, ou em reuniões sem pauta e sem ata.",
-        "Há reuniões periódicas com pauta, ata e acompanhamento das decisões.",
-        "Há calendário anual, material enviado com antecedência e acompanhamento formal das pendências." ] },
+        "As decisões são tomadas no dia a dia, sem discussão prévia e sem registro.",
+        "As decisões são discutidas informalmente, à medida que os temas surgem.",
+        "Há reuniões periódicas (entre sócios ou com gestores e assessores), com pauta, ata e acompanhamento das decisões.",
+        "Há calendário anual de reuniões, material enviado com antecedência e acompanhamento formal das pendências." ] },
       { id: "D2.2", t: "Conselho consultivo ou de administração", nota: "Prática esperada quando a gestão é compartilhada ou profissionalizada.", o: [
-        "Não há conselho nem apoio externo.",
-        "Os sócios consultam informalmente pessoas de confiança, ou há conselho formado apenas por sócios ou familiares.",
+        "Não há conselho ou apoio externo.",
+        "Os sócios consultam pessoas de confiança, mas não há conselho com membro externo.",
         "Há conselho consultivo com ao menos um membro externo e reuniões regulares.",
         "O conselho tem membro independente, regimento e avaliação periódica." ] },
     ]},
-    { id: "D3", nome: "Diretoria e Gestão", sub: "Papéis e alçadas de aprovação de quem conduz a empresa.", perguntas: [
+    { id: "D3", nome: "Diretoria e Gestão", sub: "Papéis, alçadas de aprovação e dependência de pessoas-chave.", perguntas: [
       { id: "D3.1", t: "Papéis e responsabilidades", o: [
         "As funções não são claras; as pessoas executam atividades diversas.",
-        "As funções são conhecidas, mas não estão formalmente descritas, ou o organograma não corresponde à estrutura atual.",
+        "As funções são conhecidas, mas não há organograma atualizado.",
         "O organograma e as responsabilidades estão formalizados e atualizados.",
         "Cada área tem responsável, atribuições formalizadas e indicadores próprios." ] },
       { id: "D3.2", t: "Alçadas de aprovação", ajuda: "Quem pode aprovar compras, pagamentos, contratações e descontos, e até que valor.", o: [
         "Não há regra: cada pessoa compra, contrata ou paga conforme a necessidade.",
-        "As aprovações dependem dos sócios ou seguem limites acordados apenas verbalmente.",
+        "Os limites de aprovação existem, mas não estão formalizados.",
         "Há matriz de alçadas formalizada, por tipo de operação e valor.",
         "A matriz está parametrizada no sistema e é revisada periodicamente." ] },
+      { id: "D3.4", t: "Dependência de pessoas-chave", ajuda: "Considere o próprio dono e as pessoas sem as quais a operação sofre impacto.", o: [
+        "Atividades essenciais param se uma ou duas pessoas se afastarem.",
+        "A dependência é conhecida, mas não há substitutos preparados.",
+        "As funções críticas têm substituto definido, e as atividades essenciais estão documentadas.",
+        "Há plano de continuidade para as funções críticas, inclusive para a ausência do dono, revisado periodicamente." ] },
     ]},
     { id: "D8", nome: "Processos e Controles Internos", sub: "Como as atividades são feitas e conferidas para evitar erros, perdas e desvios.", perguntas: [
       { id: "D8.1", t: "Processos documentados", o: [
         "Os processos não estão descritos; cada pessoa executa à sua maneira.",
-        "Os processos são conhecidos por quem os executa, e poucos estão descritos ou atualizados.",
+        "Os processos são conhecidos por quem os executa, mas os principais não estão descritos.",
         "Os processos principais estão descritos e são seguidos.",
-        "Os processos são revisados periodicamente, e as mudanças são comunicadas às equipes, com treinamento." ] },
+        "Os processos são revisados periodicamente, e as mudanças são comunicadas às equipes." ] },
       { id: "D4.2", t: "Controles financeiros", o: [
         "A mesma pessoa compra, aprova, paga e concilia.",
-        "Os sócios conferem pessoalmente ou há alguma separação de funções, mas sem conciliação bancária mensal.",
+        "Há algum controle (conferência dos sócios ou separação de funções), mas sem rotina definida.",
         "Há segregação de funções e conciliação bancária mensal documentada.",
         "Os controles-chave estão documentados, com evidência de execução e revisão periódica." ] },
     ]},
     { id: "D4", nome: "Riscos e Integridade", sub: "Conhecimento dos riscos do negócio, regras de conduta e conflitos de interesse.", perguntas: [
       { id: "D4.1", t: "Gestão de riscos", o: [
         "Os riscos nunca foram discutidos de forma estruturada.",
-        "Os principais riscos são conhecidos, mas não estão registrados ou foram mapeados uma única vez.",
+        "Os principais riscos são conhecidos, mas não há mapa de riscos atualizado.",
         "Há mapa de riscos com responsáveis e planos de resposta.",
         "O mapa é revisado periodicamente e reportado aos sócios ou ao conselho." ] },
       { id: "D5.1", t: "Código de conduta", o: [
         "Não existe.",
-        "As regras são transmitidas verbalmente, ou existe um documento que a equipe desconhece.",
+        "Há regras de conduta, mas não foram formalmente comunicadas à equipe.",
         "Existe, foi comunicado e todos assinaram termo de ciência.",
         "É reforçado com treinamentos e aplicado igualmente a todos, inclusive aos sócios." ] },
       { id: "D5.3", t: "Conflitos de interesse", ajuda: "Negócios com empresas de sócios ou parentes, contratação de familiares, fornecedores ligados a gestores.", o: [
@@ -107,36 +112,36 @@ window.DIAG = {
     { id: "D7", nome: "Finanças e Caixa", sub: "Visibilidade do caixa, margem, orçamento e dívidas.", perguntas: [
       { id: "D7.1", t: "Visibilidade do caixa", o: [
         "Não há projeção; acompanha-se apenas o saldo do dia.",
-        "Há projeção de curto prazo (poucos dias ou o mês), sem atualização periódica.",
-        "Há fluxo de caixa projetado para 90 dias ou mais, atualizado semanalmente.",
+        "Há projeção apenas de curto prazo (até um mês).",
+        "Há fluxo de caixa projetado para pelo menos 90 dias, atualizado ao menos uma vez por mês.",
         "A projeção orienta decisões (investimentos, prazos, captação) e há reserva mínima definida." ] },
       { id: "D7.3", t: "Margem e formação de preço", o: [
         "O preço segue o mercado; a margem não é conhecida.",
-        "A margem é estimada apenas de forma geral, ou considera somente os custos diretos.",
+        "A margem é estimada, mas não com base nos custos completos de cada produto, serviço ou projeto.",
         "O preço parte de custos completos e a margem é conhecida por produto, serviço ou projeto.",
         "A margem é acompanhada todo mês e orienta o que vender, a que preço e para quem." ] },
       { id: "D7.4", t: "Orçamento e dívidas", o: [
-        "Não há orçamento nem visão consolidada das dívidas.",
-        "As dívidas são conhecidas, mas não há orçamento, ou ele não é comparado com o realizado.",
-        "O orçamento é comparado todo mês com o realizado, e as dívidas estão consolidadas com juros e vencimentos.",
+        "Não há orçamento.",
+        "Há orçamento, mas ele não é comparado com o realizado.",
+        "O orçamento é comparado todo mês com o realizado, e as dívidas estão consolidadas, com juros e vencimentos.",
         "Desvios do orçamento geram planos de ação, e a estrutura de dívidas é revista periodicamente com os sócios." ] },
     ]},
     { id: "D6", nome: "Família Empresária", sub: "Regras para familiares na empresa, sucessão e acordos da família.", familiar: true, perguntas: [
       { id: "D6.1", t: "Familiares trabalhando na empresa", o: [
         "Familiares podem ingressar em qualquer função, sem critérios definidos.",
-        "Há um entendimento informal, ou critérios aplicados com exceções.",
+        "Há critérios para o ingresso de familiares, mas não estão formalizados.",
         "Há regras formalizadas de ingresso, qualificação e remuneração de familiares.",
         "As regras são aplicadas sem exceção e os familiares são avaliados como os demais." ] },
       { id: "D6.2", t: "Sucessão", o: [
         "O assunto nunca foi tratado.",
-        "O tema é discutido ou há sucessor presumido, mas sem plano e sem preparação estruturada.",
+        "O tema é discutido, mas não há plano de sucessão.",
         "Há plano de sucessão na gestão e na propriedade, com prazos.",
         "O plano está em execução, com preparação dos sucessores e revisão periódica." ] },
       { id: "D6.3", t: "Fórum e acordos da família", nota: "Prática esperada a partir da segunda geração.", o: [
         "Assuntos de família e de empresa se misturam.",
-        "A família trata dos assuntos da empresa apenas em ocasiões pontuais ou em reuniões sem regras definidas.",
-        "Há protocolo familiar ou reunião de família com pauta e regras.",
-        "Há conselho de família atuante e protocolo revisado periodicamente." ] },
+        "A família trata dos assuntos da empresa, mas sem reuniões e regras definidas.",
+        "Há reuniões de família periódicas, com pauta e regras definidas.",
+        "Há protocolo familiar formalizado e conselho de família atuante." ] },
     ]},
   ],
 };
